@@ -162,7 +162,6 @@ export default function Footer() {
               {[
                 { label: 'About Us', path: '/about' },
                 { label: 'Contact Us', path: '/contact' },
-                { label: 'List Your Property', path: '/list-your-property' },
                 { label: 'Privacy Policy', path: '/privacy' },
                 { label: 'Terms & Conditions', path: '/terms' },
                 { label: 'FAQs', path: '/contact' },

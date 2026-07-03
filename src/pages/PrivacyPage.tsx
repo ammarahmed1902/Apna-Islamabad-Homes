@@ -19,7 +19,7 @@ export default function PrivacyPage() {
             </p>
             <h2 className="font-poppins font-bold text-[#0A2342] text-xl mt-8 mb-3">Information We Collect</h2>
             <p className="text-gray-600 leading-relaxed mb-4">
-              We may collect your name, phone number, email address, property preferences, and messages submitted through our contact, agent inquiry, and list-your-property forms.
+              We may collect your name, phone number, email address, property preferences, and messages submitted through our contact and agent inquiry forms.
             </p>
             <h2 className="font-poppins font-bold text-[#0A2342] text-xl mt-8 mb-3">How We Use Your Information</h2>
             <p className="text-gray-600 leading-relaxed mb-4">

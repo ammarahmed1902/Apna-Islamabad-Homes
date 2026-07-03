@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from '../router';
 import {
   MapPin, Phone, Mail, Clock, Facebook, Instagram,
-  Menu, X, PlusCircle
+  Menu, X
 } from 'lucide-react';
 import { COMPANY } from '../data';
 import { stripPhone } from '../lib/validation';
@@ -128,13 +128,6 @@ export default function Header() {
 
             {/* CTA + Mobile Menu */}
             <div className="flex items-center gap-3">
-              <Link
-                to="/list-your-property"
-                className="hidden md:inline-flex btn-gold text-sm py-2.5 px-5"
-              >
-                <PlusCircle size={15} />
-                List Property
-              </Link>
               <button
                 className="xl:hidden p-2 rounded-xl text-[#0A2342] hover:bg-gray-100 transition-colors"
                 onClick={() => setMobileOpen(true)}
@@ -177,13 +170,6 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-
-            <div className="mt-6">
-              <Link to="/list-your-property" className="btn-gold w-full justify-center text-base py-4">
-                <PlusCircle size={18} />
-                List Your Property
-              </Link>
-            </div>
 
             <div className="mt-6 space-y-3 text-white/70 text-sm">
               {COMPANY.phones.map(p => (

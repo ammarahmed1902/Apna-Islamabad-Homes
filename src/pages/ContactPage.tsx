@@ -8,8 +8,11 @@ import PageHero from '../components/PageHero';
 import FadeInSection from '../components/FadeInSection';
 import Accordion from '../components/Accordion';
 import PageMeta from '../components/PageMeta';
-import { submitForm, validateContactForm } from '../lib/submissions';
+import { validateContactForm } from '../lib/submissions';
+import { submitContactToWeb3Forms, WEB3FORMS_SUBMIT_URL, WEB3FORMS_ACCESS_KEY } from '../lib/web3forms';
 import { COMPANY } from '../data';
+
+const EMPTY_FORM = { name: '', email: '', phone: '', subject: '', interest: '', message: '' };
 
 const FAQ_ITEMS = [
   { question: 'How quickly will I receive a response?', answer: 'Our team responds to all inquiries within 2-4 business hours during working hours (Mon–Sat, 9 AM–7 PM). WhatsApp messages are typically answered fastest.' },
@@ -30,7 +33,7 @@ const SOCIALS: Array<
 ];
 
 export default function ContactPage() {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', interest: '', message: '' });
+  const [form, setForm] = useState(EMPTY_FORM);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -48,10 +51,15 @@ export default function ContactPage() {
     setSubmitError('');
     setLoading(true);
     try {
-      await submitForm('contact', { ...form });
+      await submitContactToWeb3Forms({ ...form });
+      setForm(EMPTY_FORM);
       setSubmitted(true);
-    } catch {
-      setSubmitError('Unable to send your message. Please call us directly or try WhatsApp.');
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send your message. Please call us directly or try WhatsApp.',
+      );
     } finally {
       setLoading(false);
     }
@@ -117,16 +125,23 @@ export default function ContactPage() {
                       <CheckCircle size={36} className="text-emerald-500" />
                     </div>
                     <h3 className="font-poppins font-bold text-[#0A2342] text-2xl mb-3">Message Sent!</h3>
-                    <p className="text-gray-500 mb-6">Thank you for reaching out. Our team will get back to you within 2-4 business hours.</p>
+                    <p className="text-gray-500 mb-6">Thank you! Your message has been sent successfully.</p>
                     <button
                       className="btn-gold"
-                      onClick={() => { setSubmitted(false); setForm({ name: '', email: '', phone: '', subject: '', interest: '', message: '' }); }}
+                      onClick={() => { setSubmitted(false); setForm(EMPTY_FORM); }}
                     >
                       Send Another Message
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-luxury p-5 sm:p-8 space-y-5" noValidate>
+                  <form
+                    action={WEB3FORMS_SUBMIT_URL}
+                    method="POST"
+                    onSubmit={handleSubmit}
+                    className="bg-white rounded-2xl shadow-luxury p-5 sm:p-8 space-y-5"
+                    noValidate
+                  >
+                    <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
                     {submitError && (
                       <p className="text-red-500 text-sm bg-red-50 p-3 rounded-lg" role="alert">{submitError}</p>
                     )}
@@ -136,7 +151,9 @@ export default function ContactPage() {
                           Full Name <span className="text-red-400">*</span> <span className="sr-only">(required)</span>
                         </label>
                         <input
-                          id="contact-name" required
+                          id="contact-name"
+                          name="name"
+                          required
                           className="input-field"
                           placeholder="Your full name"
                           value={form.name}
@@ -151,7 +168,10 @@ export default function ContactPage() {
                           Phone <span className="text-red-400">*</span> <span className="sr-only">(required)</span>
                         </label>
                         <input
-                          id="contact-phone" required type="tel"
+                          id="contact-phone"
+                          name="phone"
+                          required
+                          type="tel"
                           className="input-field"
                           placeholder="+92 336 1114323"
                           value={form.phone}
@@ -165,6 +185,7 @@ export default function ContactPage() {
                         <label className="block text-sm font-semibold text-[#0A2342] mb-1.5" htmlFor="contact-email">Email</label>
                         <input
                           id="contact-email"
+                          name="email"
                           type="email"
                           className="input-field"
                           placeholder="your@email.com"
@@ -179,6 +200,7 @@ export default function ContactPage() {
                       <label className="block text-sm font-semibold text-[#0A2342] mb-1.5" htmlFor="contact-subject">Subject</label>
                       <input
                         id="contact-subject"
+                        name="subject"
                         className="input-field"
                         placeholder="Subject of your message"
                         value={form.subject}
@@ -189,6 +211,7 @@ export default function ContactPage() {
                       <label className="block text-sm font-semibold text-[#0A2342] mb-1.5" htmlFor="contact-interest">Property Interest</label>
                       <select
                         id="contact-interest"
+                        name="interest"
                         className="input-field"
                         value={form.interest}
                         onChange={e => setForm({...form, interest: e.target.value})}
@@ -207,7 +230,10 @@ export default function ContactPage() {
                         Message <span className="text-red-400">*</span> <span className="sr-only">(required)</span>
                       </label>
                       <textarea
-                        id="contact-message" required rows={5}
+                        id="contact-message"
+                        name="message"
+                        required
+                        rows={5}
                         className="input-field resize-none"
                         placeholder="Tell us about your requirements..."
                         value={form.message}

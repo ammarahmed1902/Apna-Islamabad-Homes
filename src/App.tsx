@@ -10,7 +10,6 @@ import AgentsPage from './pages/AgentsPage';
 import BlogPage from './pages/BlogPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
-import ListPropertyPage from './pages/ListPropertyPage';
 import PropertyDetailPage from './pages/PropertyDetailPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
@@ -67,7 +66,6 @@ function AppLayout() {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/list-your-property" element={<ListPropertyPage />} />
           <Route path="/property/:id" element={<PropertyDetailPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
