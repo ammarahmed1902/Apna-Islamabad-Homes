@@ -1,5 +1,6 @@
 import { Link } from '../router';
-import { Phone, MessageCircle, User, Star } from 'lucide-react';
+import { Phone, User, Star } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 
 import { stripPhone } from '../lib/validation';
 
@@ -74,7 +75,7 @@ export default function AgentCard({ agent }: Props) {
           className="w-9 h-9 bg-green-500 text-white rounded-full flex items-center justify-center hover:bg-green-600 transition-all"
           aria-label={`WhatsApp ${agent.name}`}
         >
-          <MessageCircle size={14} />
+          <WhatsAppIcon size={14} />
         </a>
         <Link
           to="/contact"

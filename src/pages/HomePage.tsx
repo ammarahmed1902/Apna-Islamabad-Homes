@@ -3,8 +3,9 @@ import { Link } from '../router';
 import {
   Search, MapPin, ChevronLeft, ChevronRight, ArrowRight,
   Home, Building2, TrendingUp, Users, Star, Phone,
-  Shield, Award, Clock, CheckCircle, Play
+  Shield, Award, Clock, CheckCircle
 } from 'lucide-react';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 import PropertyCard from '../components/PropertyCard';
 import AgentCard from '../components/AgentCard';
 import TestimonialCard from '../components/TestimonialCard';
@@ -12,6 +13,7 @@ import AnimatedCounter from '../components/AnimatedCounter';
 import FadeInSection from '../components/FadeInSection';
 import CTABand from '../components/CTABand';
 import OfficeMap from '../components/OfficeMap';
+import PageMeta from '../components/PageMeta';
 import { PROPERTIES, AGENTS, TESTIMONIALS, BLOG_POSTS, COMPANY } from '../data';
 
 const HERO_SLIDES = [
@@ -37,7 +39,6 @@ const HERO_SLIDES = [
 
 const CATEGORIES = [
   { label: 'Buy Property', icon: Home, path: '/buy', color: 'from-blue-600 to-blue-800', count: '120+ Listings' },
-  { label: 'Rent Property', icon: MapPin, path: '/buy', color: 'from-emerald-600 to-emerald-800', count: '80+ Listings' },
   { label: 'Commercial', icon: Building2, path: '/commercial', color: 'from-amber-600 to-amber-800', count: '45+ Listings' },
   { label: 'New Projects', icon: TrendingUp, path: '/new-projects', color: 'from-rose-600 to-rose-800', count: '15+ Projects' },
 ];
@@ -67,7 +68,8 @@ const AREAS = [
 
 export default function HomePage() {
   const [slide, setSlide] = useState(0);
-  const [searchType, setSearchType] = useState<'buy' | 'rent' | 'commercial'>('buy');
+  const [searchType, setSearchType] = useState<'buy' | 'commercial'>('buy');
+  const [searchQuery, setSearchQuery] = useState('');
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const startTimer = () => {
@@ -83,10 +85,14 @@ export default function HomePage() {
   const goSlide = (n: number) => { setSlide(n); startTimer(); };
 
   const featuredProps = PROPERTIES.filter(p => p.badge === 'Featured').slice(0, 6);
-  const searchPath = searchType === 'buy' ? '/buy' : searchType === 'rent' ? '/buy' : '/commercial';
+  const searchPath = searchType === 'buy' ? '/buy' : '/commercial';
+  const searchHref = searchQuery.trim()
+    ? `${searchPath}?q=${encodeURIComponent(searchQuery.trim())}`
+    : searchPath;
 
   return (
     <>
+      <PageMeta />
       {/* ── Hero ── */}
       <section className="relative min-h-[100dvh] sm:min-h-[600px] overflow-hidden">
         {HERO_SLIDES.map((s, i) => (
@@ -100,7 +106,7 @@ export default function HomePage() {
         ))}
 
         {/* Slide content */}
-        <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4 pb-36 sm:pb-44">
+        <div className="relative z-10 h-full flex flex-col items-center justify-start text-center px-4 pt-32 sm:pt-40 md:pt-48 pb-36 sm:pb-44">
           <span className="inline-block bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#D4AF37] text-xs sm:text-sm font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">
             {HERO_SLIDES[slide].tag}
           </span>
@@ -139,7 +145,7 @@ export default function HomePage() {
         <div className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 w-full max-w-3xl px-4">
           <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-2 shadow-2xl">
             <div className="flex gap-1 mb-2 px-1 pt-1">
-              {(['buy', 'rent', 'commercial'] as const).map(t => (
+              {(['buy', 'commercial'] as const).map(t => (
                 <button
                   key={t}
                   onClick={() => setSearchType(t)}
@@ -155,9 +161,12 @@ export default function HomePage() {
                 <input
                   placeholder="Search by area, project, or property type…"
                   className="flex-1 min-w-0 text-sm text-gray-700 outline-none bg-transparent placeholder-gray-400"
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  aria-label="Search properties"
                 />
               </div>
-              <Link to={searchPath} className="btn-gold flex items-center justify-center gap-2 whitespace-nowrap text-sm w-full sm:w-auto shrink-0">
+              <Link to={searchHref} className="btn-gold flex items-center justify-center gap-2 whitespace-nowrap text-sm w-full sm:w-auto shrink-0">
                 <Search size={16} /> Search
               </Link>
             </div>
@@ -174,7 +183,7 @@ export default function HomePage() {
               <h2 className="font-poppins font-bold text-[#0A2342] text-2xl sm:text-3xl md:text-4xl mb-3">Find What You're Looking For</h2>
               <p className="text-gray-500 max-w-xl mx-auto">Browse Islamabad's most comprehensive property portal</p>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {CATEGORIES.map(cat => (
                 <Link key={cat.label} to={cat.path} className="group relative overflow-hidden rounded-2xl p-4 sm:p-6 text-white cursor-pointer h-36 sm:h-44 flex flex-col justify-between shadow-md hover:shadow-xl transition-all hover:-translate-y-1">
                   <div className={`absolute inset-0 bg-gradient-to-br ${cat.color} opacity-90 group-hover:opacity-100 transition-opacity`} />
@@ -388,7 +397,7 @@ export default function HomePage() {
               </div>
               <div className="flex gap-3 flex-wrap w-full md:w-auto justify-center md:justify-end">
                 <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-gold flex items-center gap-2">
-                  <Play size={15} className="fill-current" /> WhatsApp Us
+                  <WhatsAppIcon size={15} /> WhatsApp Us
                 </a>
                 <Link to="/contact" className="btn-outline-navy">Schedule a Visit</Link>
               </div>
@@ -397,7 +406,14 @@ export default function HomePage() {
         </section>
       </FadeInSection>
 
-      <CTABand />
+      <CTABand
+        title="Talk to an Expert — We're Available Now"
+        subtitle="Get personalized guidance for buying, renting, or investing in Islamabad real estate."
+        primaryLabel="Contact Us"
+        primaryPath="/contact"
+        secondaryLabel="Browse Properties"
+        secondaryPath="/buy"
+      />
     </>
   );
 }

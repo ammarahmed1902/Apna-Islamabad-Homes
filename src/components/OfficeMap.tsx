@@ -6,6 +6,8 @@ interface Props {
 }
 
 export default function OfficeMap({ className = '' }: Props) {
+  const mapsQuery = encodeURIComponent(COMPANY.address);
+
   return (
     <section className={`section-pad bg-[#F8F9FB] ${className}`}>
       <div className="container-luxury">
@@ -16,19 +18,17 @@ export default function OfficeMap({ className = '' }: Props) {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-10 items-start">
-          {/* Map Embed */}
           <div className="rounded-2xl overflow-hidden shadow-luxury-lg h-80 md:h-[420px] bg-gray-200">
             <iframe
               title="Apna Islamabad Homes Office Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3318.1!2d73.0551!3d33.7215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDQzJzE3LjQiTiA3M8KwMDMnMTguNCJF!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s"
+              src={`https://maps.google.com/maps?q=${mapsQuery}&hl=en&z=15&output=embed`}
               className="w-full h-full border-0"
               loading="lazy"
               allowFullScreen
-              aria-label="Map showing location of Apna Islamabad Homes office at F-7 Markaz, Islamabad"
+              aria-label={`Map showing location of Apna Islamabad Homes at ${COMPANY.address}`}
             />
           </div>
 
-          {/* Contact Details */}
           <div className="space-y-6">
             <div>
               <h3 className="font-poppins font-bold text-[#0A2342] text-xl mb-4">Contact Information</h3>
@@ -74,7 +74,7 @@ export default function OfficeMap({ className = '' }: Props) {
             </div>
 
             <a
-              href={`https://maps.google.com/?q=F-7+Markaz,+Islamabad`}
+              href={`https://maps.google.com/?q=${mapsQuery}`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-navy inline-flex"

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from '../router';
+import { useState, useEffect } from 'react';
+import { Link, useSearchParams } from '../router';
 import {
   Search, Grid3X3, List, ChevronDown,
   TrendingUp, CheckCircle, Users, Award, Home, Shield,
@@ -12,7 +12,9 @@ import TestimonialCard from '../components/TestimonialCard';
 import CTABand from '../components/CTABand';
 import OfficeMap from '../components/OfficeMap';
 import FadeInSection from '../components/FadeInSection';
-import { PROPERTIES, AGENTS, TESTIMONIALS } from '../data';
+import { AGENTS, TESTIMONIALS } from '../data';
+import PageMeta from '../components/PageMeta';
+import { filterProperties, sortProperties, isPropertyVerified } from '../lib/propertyListings';
 
 const WHY_BUY = [
   { icon: CheckCircle, title: 'Verified Listings', desc: 'All properties are legally verified and authenticated.' },
@@ -74,41 +76,43 @@ export default function BuyPage() {
   const [maxPrice, setMaxPrice] = useState(100);
   const [keyword, setKeyword] = useState('');
   const [page, setPage] = useState(1);
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const PER_PAGE = 9;
-  const buyProps = PROPERTIES.filter(p => p.category === 'buy');
 
-  const amenityMatches = (propertyAmenities: string[], filterAmenity: string) => {
-    const norm = (s: string) => s.toLowerCase().replace(/^swimming /, '');
-    return propertyAmenities.some(a =>
-      norm(a).includes(norm(filterAmenity)) || norm(filterAmenity).includes(norm(a))
-    );
-  };
+  useEffect(() => {
+    const q = searchParams.get('q');
+    if (q) {
+      setKeyword(q);
+      setSearchLocation(q);
+    }
+  }, [searchParams]);
 
   const applySearch = () => {
-    if (searchLocation.trim()) setKeyword(searchLocation.trim());
+    if (searchLocation.trim()) {
+      setKeyword(searchLocation.trim());
+      setSearchParams({ q: searchLocation.trim() });
+    } else {
+      setSearchParams({});
+    }
     if (searchType) setSelectedTypes([searchType]);
     if (searchMinPrice) setMinPrice(Number(searchMinPrice));
     if (searchMaxPrice) setMaxPrice(Number(searchMaxPrice));
     setPage(1);
   };
 
-  const filtered = buyProps.filter(p => {
-    const kwMatch = !keyword || p.title.toLowerCase().includes(keyword.toLowerCase()) || p.location.toLowerCase().includes(keyword.toLowerCase());
-    const typeMatch = selectedTypes.length === 0 || selectedTypes.includes(p.type);
-    const areaMatch = selectedAreas.length === 0 || selectedAreas.some(a => p.location.toLowerCase().includes(a.toLowerCase()));
-    const statusMatch = selectedStatuses.length === 0 || (p.badge && selectedStatuses.includes(p.badge)) || (p.badge2 && selectedStatuses.includes(p.badge2));
-    const priceCrore = p.priceNum / 10_000_000;
-    const priceMatch = priceCrore >= minPrice && priceCrore <= maxPrice;
-    const amenityMatch = selectedAmenities.length === 0 || selectedAmenities.every(a => amenityMatches(p.amenities, a));
-    return kwMatch && typeMatch && areaMatch && statusMatch && priceMatch && amenityMatch;
+  const filtered = filterProperties('buy', {
+    keyword,
+    selectedAreas,
+    selectedTypes,
+    selectedStatuses,
+    selectedAmenities,
+    minPrice,
+    maxPrice,
   });
 
-  const sorted = [...filtered].sort((a, b) => {
-    if (sortBy === 'Price Low–High') return a.priceNum - b.priceNum;
-    if (sortBy === 'Price High–Low') return b.priceNum - a.priceNum;
-    return 0;
-  });
+  const sorted = sortProperties(filtered, sortBy);
+  const verifiedCount = filtered.filter(isPropertyVerified).length;
 
   const pageProps = sorted.slice(0, page * PER_PAGE);
 
@@ -119,6 +123,10 @@ export default function BuyPage() {
 
   return (
     <main>
+      <PageMeta
+        title="Buy Properties"
+        description="Browse verified luxury homes, apartments, plots, and commercial properties for sale in Islamabad."
+      />
       <PageHero
         crumbs={[{ label: 'Buy Properties' }]}
         title="Buy Properties"
@@ -288,10 +296,31 @@ export default function BuyPage() {
                 </div>
 
                 <div className="flex gap-2">
-                  <button className="btn-gold flex-1 justify-center text-sm py-2.5">Apply Filters</button>
                   <button
+                    type="button"
+                    className="btn-gold flex-1 justify-center text-sm py-2.5 lg:hidden"
+                    onClick={() => setShowFilters(false)}
+                  >
+                    Apply Filters
+                  </button>
+                  <button
+                    type="button"
                     className="btn-outline-navy flex-1 justify-center text-sm py-2.5"
-                    onClick={() => { setSelectedAreas([]); setSelectedTypes([]); setSelectedStatuses([]); setSelectedAmenities([]); setKeyword(''); setMinPrice(1); setMaxPrice(100); setSearchLocation(''); setSearchType(''); setSearchMinPrice(''); setSearchMaxPrice(''); setPage(1); }}
+                    onClick={() => {
+                      setSelectedAreas([]);
+                      setSelectedTypes([]);
+                      setSelectedStatuses([]);
+                      setSelectedAmenities([]);
+                      setKeyword('');
+                      setMinPrice(1);
+                      setMaxPrice(100);
+                      setSearchLocation('');
+                      setSearchType('');
+                      setSearchMinPrice('');
+                      setSearchMaxPrice('');
+                      setPage(1);
+                      setSearchParams({});
+                    }}
                   >
                     Reset
                   </button>
@@ -312,7 +341,11 @@ export default function BuyPage() {
                     Filters
                   </button>
                   <p className="text-gray-600 text-sm" aria-live="polite">
-                    Showing <span className="font-semibold text-[#0A2342]">{filtered.length}</span> Verified Properties
+                    Showing <span className="font-semibold text-[#0A2342]">{filtered.length}</span>{' '}
+                    {filtered.length === 1 ? 'property' : 'properties'}
+                    {verifiedCount > 0 && (
+                      <span className="text-gray-400"> ({verifiedCount} verified)</span>
+                    )}
                   </p>
                 </div>
                 <div className="flex items-center gap-3 flex-wrap sm:flex-nowrap">

@@ -1,7 +1,7 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { isValidEmail, isValidPhone } from './validation';
 
-export type FormType = 'contact' | 'agent_inquiry' | 'property_listing' | 'newsletter';
+export type FormType = 'contact' | 'agent_inquiry' | 'property_listing' | 'property_inquiry' | 'newsletter';
 
 let supabase: SupabaseClient | null = null;
 
@@ -45,6 +45,15 @@ export function validateContactForm(data: {
   if (data.email && !isValidEmail(data.email)) errors.email = 'Enter a valid email address.';
   if (!data.message.trim()) errors.message = 'Message is required.';
   return errors;
+}
+
+export function validatePropertyInquiry(data: {
+  name: string;
+  phone: string;
+  email: string;
+  message: string;
+}) {
+  return validateContactForm(data);
 }
 
 export function validateAgentInquiry(data: {

@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import {
   MapPin, Phone, Mail, Clock, Facebook, Instagram,
-  Linkedin, MessageCircle, Send, CheckCircle
+  Linkedin, Send, CheckCircle, type LucideIcon,
 } from 'lucide-react';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 import PageHero from '../components/PageHero';
 import FadeInSection from '../components/FadeInSection';
 import Accordion from '../components/Accordion';
+import PageMeta from '../components/PageMeta';
 import { submitForm, validateContactForm } from '../lib/submissions';
 import { COMPANY } from '../data';
 
@@ -13,15 +15,18 @@ const FAQ_ITEMS = [
   { question: 'How quickly will I receive a response?', answer: 'Our team responds to all inquiries within 2-4 business hours during working hours (Mon–Sat, 9 AM–7 PM). WhatsApp messages are typically answered fastest.' },
   { question: 'How can I speak directly with a specific agent?', answer: 'Visit our Agents page to find specific agents, or mention the agent\'s name in your contact form message and we\'ll route your inquiry directly to them.' },
   { question: 'Do you charge a consultation fee?', answer: 'No, initial consultations are completely free of charge. Our team is happy to discuss your property needs without any obligation.' },
-  { question: 'Can I visit the office without an appointment?', answer: 'Yes! Our office at F-7 Markaz, Islamabad is open Mon–Sat, 9 AM–7 PM. Walk-ins are welcome, though an appointment ensures an agent is available for you.' },
+  { question: 'Can I visit the office without an appointment?', answer: `Yes! Our office at ${COMPANY.address} is open Mon–Sat, 9 AM–7 PM. Walk-ins are welcome, though an appointment ensures an agent is available for you.` },
   { question: 'Do you serve areas outside Islamabad?', answer: 'Currently we specialize in Islamabad. We are expanding to Rawalpindi and other regions — contact us for your specific requirements.' },
 ];
 
-const SOCIALS = [
+const SOCIALS: Array<
+  | { label: 'WhatsApp'; href: string; color: string }
+  | { label: string; href: string; color: string; icon: LucideIcon }
+> = [
   { label: 'Facebook', icon: Facebook, href: COMPANY.facebook, color: 'bg-blue-600' },
   { label: 'Instagram', icon: Instagram, href: COMPANY.instagram, color: 'bg-gradient-to-br from-purple-500 via-pink-500 to-orange-500' },
-  { label: 'LinkedIn', icon: Linkedin, href: '#', color: 'bg-blue-700' },
-  { label: 'WhatsApp', icon: MessageCircle, href: COMPANY.whatsapp, color: 'bg-green-500' },
+  { label: 'LinkedIn', icon: Linkedin, href: COMPANY.linkedin, color: 'bg-blue-700' },
+  { label: 'WhatsApp', href: COMPANY.whatsapp, color: 'bg-green-500' },
 ];
 
 export default function ContactPage() {
@@ -54,6 +59,10 @@ export default function ContactPage() {
 
   return (
     <main>
+      <PageMeta
+        title="Contact Us"
+        description="Get in touch with Apna Islamabad Homes for buying, renting, or investing in Islamabad real estate."
+      />
       <PageHero
         crumbs={[{ label: 'Contact Us' }]}
         title="Contact Us"
@@ -133,7 +142,9 @@ export default function ContactPage() {
                           value={form.name}
                           onChange={e => setForm({...form, name: e.target.value})}
                           aria-required="true"
+                          aria-invalid={!!errors.name}
                         />
+                        {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                       </div>
                       <div>
                         <label className="block text-sm font-semibold text-[#0A2342] mb-1.5" htmlFor="contact-phone">
@@ -159,7 +170,9 @@ export default function ContactPage() {
                           placeholder="your@email.com"
                           value={form.email}
                           onChange={e => setForm({ ...form, email: e.target.value })}
+                          aria-invalid={!!errors.email}
                         />
+                        {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                       </div>
                     </div>
                     <div>
@@ -270,7 +283,7 @@ export default function ContactPage() {
                         aria-label={s.label}
                         className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white hover:scale-110 transition-transform ${s.color}`}
                       >
-                        <s.icon size={20} />
+                        {'icon' in s ? <s.icon size={20} /> : <WhatsAppIcon size={20} />}
                       </a>
                     ))}
                   </div>
@@ -287,9 +300,9 @@ export default function ContactPage() {
           <div className="container-luxury">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
               <div className="flex items-center gap-4 w-full sm:w-auto min-w-0">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-green-500 rounded-2xl flex items-center justify-center flex-shrink-0">
-                  <MessageCircle size={22} className="text-white sm:hidden" />
-                  <MessageCircle size={24} className="text-white hidden sm:block" />
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-green-500 rounded-2xl flex items-center justify-center flex-shrink-0 text-white">
+                  <WhatsAppIcon size={22} className="sm:hidden" />
+                  <WhatsAppIcon size={24} className="hidden sm:block" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-poppins font-bold text-[#0A2342] text-base sm:text-lg">Chat with Us on WhatsApp</h3>
@@ -303,7 +316,7 @@ export default function ContactPage() {
                 className="bg-green-500 text-white font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-full hover:bg-green-600 hover:scale-105 transition-all flex items-center justify-center gap-2 shadow-lg w-full sm:w-auto"
                 aria-label="Start WhatsApp chat with Apna Islamabad Homes"
               >
-                <MessageCircle size={18} />
+                <WhatsAppIcon size={18} />
                 Start Chat
               </a>
             </div>

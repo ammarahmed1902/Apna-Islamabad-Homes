@@ -9,7 +9,7 @@ import OfficeMap from '../components/OfficeMap';
 import FadeInSection from '../components/FadeInSection';
 import AnimatedCounter from '../components/AnimatedCounter';
 import TestimonialCard from '../components/TestimonialCard';
-import { AGENTS, TESTIMONIALS } from '../data';
+import { AGENTS, TESTIMONIALS, COMPANY } from '../data';
 
 const TIMELINE = [
   { year: '2012', title: 'Company Founded', desc: 'Apna Islamabad Homes was established in F-7 Markaz to serve Islamabad\'s growing real estate market.' },
@@ -61,7 +61,7 @@ export default function AboutPage() {
                 <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-5">A Legacy Built on Trust</h2>
                 <div className="gold-divider-left mb-6" />
                 <p className="text-gray-600 leading-relaxed mb-4">
-                  Founded in 2012 in the heart of F-7 Markaz, Islamabad, Apna Islamabad Homes was established with a singular vision: to redefine real estate services in Pakistan's capital by placing trust, transparency, and client success at the center of every interaction.
+                  Founded in 2012 in F-7 Markaz, Islamabad, Apna Islamabad Homes began with a singular vision: to redefine real estate services in Pakistan's capital by placing trust, transparency, and client success at the center of every interaction. Today, our headquarters at {COMPANY.address} serves clients across the city.
                 </p>
                 <p className="text-gray-600 leading-relaxed mb-4">
                   What started as a small boutique agency with 5 dedicated agents has grown into Islamabad's most recognized real estate brand — with over 40 professional consultants, a proven track record of 500+ properties sold, and a client satisfaction rate that speaks for itself.

@@ -2,9 +2,10 @@ import { Link } from '../router';
 import { useState, FormEvent } from 'react';
 import {
   Phone, Mail, MapPin, Clock,
-  Facebook, Instagram, Linkedin, MessageCircle,
+  Facebook, Instagram, Linkedin,
   ChevronRight
 } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 import { COMPANY } from '../data';
 import { submitForm } from '../lib/submissions';
 import { isValidEmail } from '../lib/validation';
@@ -104,7 +105,7 @@ export default function Footer() {
                 <Linkedin size={16} />
               </a>
               <a href={COMPANY.whatsapp} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-gray-50 border border-gray-100 rounded-lg flex items-center justify-center text-[#475569] hover:bg-[#1E40AF] hover:text-white hover:border-[#1E40AF] transition-all">
-                <MessageCircle size={16} />
+                <WhatsAppIcon size={16} />
               </a>
             </div>
           </div>
@@ -138,7 +139,6 @@ export default function Footer() {
               {[
                 'Buying Property',
                 'Selling Property',
-                'Rental Management',
                 'Investment Consultancy',
                 'Property Valuation',
                 'Legal Documentation',

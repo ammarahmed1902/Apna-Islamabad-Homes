@@ -1,4 +1,5 @@
-import { Link } from '../router';
+import { useState, useEffect } from 'react';
+import { Link, useSearchParams } from '../router';
 import {
   Search, BarChart3, ArrowRight,
   MapPin, Maximize2
@@ -10,7 +11,9 @@ import CTABand from '../components/CTABand';
 import OfficeMap from '../components/OfficeMap';
 import FadeInSection from '../components/FadeInSection';
 import AnimatedCounter from '../components/AnimatedCounter';
+import PageMeta from '../components/PageMeta';
 import { PROPERTIES, AGENTS } from '../data';
+import { sortProperties } from '../lib/propertyListings';
 
 const COMMERCIAL_ROWS = [
   { key: 'Office', label: 'Office Spaces', image: 'https://images.pexels.com/photos/260931/pexels-photo-260931.jpeg?auto=compress&cs=tinysrgb&w=800' },
@@ -36,11 +39,53 @@ const SUCCESS_STORIES = [
   { name: 'Tariq Hussain', role: 'Plaza Owner', result: 'Sold commercial plaza at 30% above market value through our network.', rating: 5 },
 ];
 
-const commercialProps = PROPERTIES.filter(p => p.category === 'commercial');
+function getAllCommercialListings() {
+  const seen = new Set<number>();
+  return PROPERTIES.filter(p => {
+    if (p.category !== 'commercial' && p.type !== 'Commercial') return false;
+    if (seen.has(p.id)) return false;
+    seen.add(p.id);
+    return true;
+  });
+}
 
 export default function CommercialPage() {
+  const allCommercialListings = getAllCommercialListings();
+  const [searchParams] = useSearchParams();
+  const [propType, setPropType] = useState('');
+  const [location, setLocation] = useState('');
+  const [minArea, setMinArea] = useState('');
+  const [keyword, setKeyword] = useState('');
+  const [sortBy, setSortBy] = useState('Newest');
+
+  useEffect(() => {
+    const q = searchParams.get('q');
+    if (q) {
+      setKeyword(q);
+      setLocation(q);
+    }
+  }, [searchParams]);
+
+  const applySearch = () => {
+    setKeyword(location.trim());
+  };
+
+  const filtered = allCommercialListings.filter(p => {
+    const kw = (keyword || location).toLowerCase();
+    const kwMatch = !kw || p.title.toLowerCase().includes(kw) || p.location.toLowerCase().includes(kw);
+    const typeMatch = !propType || p.type === propType || (propType === 'Plaza' && p.type === 'Commercial');
+    const areaMatch = !minArea || (p.areaNum ?? 0) >= Number(minArea);
+    return kwMatch && typeMatch && areaMatch;
+  });
+
+  const sorted = sortProperties(filtered, sortBy);
+
   return (
     <main>
+      <PageMeta
+        title="Commercial Properties"
+        description="Investment-grade offices, shops, plazas, and warehouses in Islamabad's prime commercial zones."
+      />
       <PageHero
         crumbs={[{ label: 'Commercial Properties' }]}
         title="Commercial Properties in Islamabad"
@@ -53,21 +98,43 @@ export default function CommercialPage() {
         <div className="container-luxury">
           <div className="glass-panel p-6 shadow-luxury-lg">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
-              <select className="input-field" aria-label="Property type">
+              <select
+                className="input-field"
+                aria-label="Property type"
+                value={propType}
+                onChange={e => setPropType(e.target.value)}
+              >
                 <option value="">Property Type</option>
-                <option>Office</option>
-                <option>Shop</option>
-                <option>Warehouse</option>
-                <option>Plaza</option>
-                <option>Factory</option>
+                <option value="Office">Office</option>
+                <option value="Shop">Shop</option>
+                <option value="Commercial">Plaza</option>
               </select>
-              <input className="input-field" placeholder="Location" aria-label="Location" />
-              <input className="input-field" placeholder="Area (sqft)" type="number" aria-label="Area in sqft" />
-              <div className="flex items-center gap-2 sm:col-span-2 lg:col-span-1 min-w-0">
-                <span className="text-sm text-gray-500 whitespace-nowrap shrink-0">Rental Yield:</span>
-                <input type="range" min={0} max={25} defaultValue={15} className="range-slider flex-1 min-w-0" aria-label="Rental yield range" />
-              </div>
-              <button className="btn-gold justify-center">
+              <input
+                className="input-field"
+                placeholder="Location"
+                aria-label="Location"
+                value={location}
+                onChange={e => setLocation(e.target.value)}
+              />
+              <input
+                className="input-field"
+                placeholder="Min Area (sqft)"
+                type="number"
+                aria-label="Minimum area in sqft"
+                value={minArea}
+                onChange={e => setMinArea(e.target.value)}
+              />
+              <select
+                className="input-field sm:col-span-2 lg:col-span-1"
+                aria-label="Sort by"
+                value={sortBy}
+                onChange={e => setSortBy(e.target.value)}
+              >
+                {['Newest', 'Price Low–High', 'Price High–Low', 'Largest Area', 'Most Popular'].map(o => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+              <button type="button" className="btn-gold justify-center" onClick={applySearch}>
                 <Search size={16} />
                 Search Commercial
               </button>
@@ -89,15 +156,23 @@ export default function CommercialPage() {
           <div className="container-luxury">
             <div className="text-center mb-12">
               <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Top Picks</p>
-              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Featured Commercial Properties</h2>
+              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Commercial Properties</h2>
+              <p className="text-gray-500 text-sm mt-2" aria-live="polite">
+                Showing {sorted.length} {sorted.length === 1 ? 'listing' : 'listings'}
+              </p>
               <div className="gold-divider mt-2" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {commercialProps.concat(PROPERTIES.filter(p => p.type === 'Commercial')).slice(0, 3).map((p, i) => (
+              {sorted.length > 0 ? sorted.map((p, i) => (
                 <FadeInSection key={p.id} delay={i * 100}>
                   <PropertyCard property={p} />
                 </FadeInSection>
-              ))}
+              )) : (
+                <div className="col-span-full text-center py-16 text-gray-400">
+                  <Search size={40} className="mx-auto mb-3 opacity-30" />
+                  <p>No commercial properties match your search.</p>
+                </div>
+              )}
             </div>
           </div>
         </section>

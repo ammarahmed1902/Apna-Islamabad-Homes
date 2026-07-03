@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Router, Routes, Route, useLocation } from './router';
+import { Router, Routes, Route } from './router';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -14,7 +14,8 @@ import ListPropertyPage from './pages/ListPropertyPage';
 import PropertyDetailPage from './pages/PropertyDetailPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
-import { ChevronUp, MessageCircle } from 'lucide-react';
+import { ChevronUp } from 'lucide-react';
+import WhatsAppIcon from './components/WhatsAppIcon';
 import { COMPANY } from './data';
 
 function BackToTop() {
@@ -47,7 +48,7 @@ function WhatsAppFAB() {
       className="whatsapp-fab"
       aria-label="Chat on WhatsApp"
     >
-      <MessageCircle size={26} />
+      <WhatsAppIcon size={26} />
     </a>
   );
 }

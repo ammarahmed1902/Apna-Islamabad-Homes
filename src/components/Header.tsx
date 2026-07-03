@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from '../router';
 import {
-  MapPin, Phone, Mail, Clock, Facebook, Instagram, MessageCircle,
+  MapPin, Phone, Mail, Clock, Facebook, Instagram,
   Menu, X, PlusCircle
 } from 'lucide-react';
 import { COMPANY } from '../data';
 import { stripPhone } from '../lib/validation';
 import Logo from './Logo';
+import WhatsAppIcon from './WhatsAppIcon';
 
 const navLinks = [
   { label: 'Home', path: '/' },
@@ -90,7 +91,7 @@ export default function Header() {
               <Instagram size={15} />
             </a>
             <a href={COMPANY.whatsapp} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" className="hover:text-[#D4AF37] transition-colors">
-              <MessageCircle size={15} />
+              <WhatsAppIcon size={15} />
             </a>
           </div>
         </div>
@@ -209,7 +210,7 @@ export default function Header() {
                 <Instagram size={20} />
               </a>
               <a href={COMPANY.whatsapp} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-[#D4AF37] transition-colors">
-                <MessageCircle size={20} />
+                <WhatsAppIcon size={20} />
               </a>
             </div>
           </nav>

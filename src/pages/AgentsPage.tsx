@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Link } from '../router';
 import {
   Search, Users, Award, Star, ArrowRight,
-  Briefcase, TrendingUp, Phone, MessageCircle, Send
+  Briefcase, TrendingUp, Phone, Send
 } from 'lucide-react';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 import PageHero from '../components/PageHero';
 import AgentCard from '../components/AgentCard';
 
@@ -118,7 +119,7 @@ export default function AgentsPage() {
                         className="w-28 h-28 rounded-2xl object-cover"
                         loading="lazy"
                       />
-                      <div className="absolute -bottom-2 -right-2 bg-[#D4AF37] text-[#0A2342] text-xs font-bold px-2 py-1 rounded-full">
+                      <div className="absolute -bottom-2 left-0 bg-[#D4AF37] text-[#0A2342] text-xs font-bold px-2 py-1 rounded-full whitespace-nowrap">
                         Top Agent
                       </div>
                     </div>
@@ -131,26 +132,41 @@ export default function AgentsPage() {
                         ))}
                         <span className="text-xs text-gray-500 ml-1">{agent.rating}</span>
                       </div>
-                      <div className="flex flex-wrap gap-4 text-sm mb-4">
-                        <span className="flex items-center gap-1 text-gray-600">
-                          <Briefcase size={13} className="text-[#D4AF37]" /> {agent.experience}
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm mb-4">
+                        <span className="inline-flex items-center gap-1.5 text-gray-600">
+                          <Briefcase size={14} className="text-[#D4AF37] shrink-0" aria-hidden />
+                          {agent.experience}
                         </span>
-                        <span className="flex items-center gap-1 text-gray-600">
-                          <TrendingUp size={13} className="text-[#D4AF37]" /> {agent.deals}
+                        <span className="inline-flex items-center gap-1.5 text-gray-600">
+                          <TrendingUp size={14} className="text-[#D4AF37] shrink-0" aria-hidden />
+                          {agent.deals}
                         </span>
-                        <span className="flex items-center gap-1 text-gray-600">
-                          <Users size={13} className="text-[#D4AF37]" /> {agent.listings}+ Listings
+                        <span className="inline-flex items-center gap-1.5 text-gray-600">
+                          <Users size={14} className="text-[#D4AF37] shrink-0" aria-hidden />
+                          {agent.listings}+ Listings
                         </span>
                       </div>
                       <span className="inline-block badge-gold text-xs mb-4">{agent.specialty}</span>
-                      <div className="flex gap-2">
-                        <a href={`tel:${agent.phone}`} className="btn-navy text-xs py-2 px-4">
-                          <Phone size={13} /> Call
+                      <div className="flex flex-wrap items-center gap-2">
+                        <a
+                          href={`tel:${agent.phone}`}
+                          className="btn-navy text-xs py-2 px-4 inline-flex items-center justify-center gap-1.5"
+                        >
+                          <Phone size={14} className="shrink-0" aria-hidden />
+                          Call
                         </a>
-                        <a href={`https://wa.me/${agent.phone.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className="bg-green-500 text-white text-xs py-2 px-4 rounded-full flex items-center gap-1 hover:bg-green-600 transition-colors">
-                          <MessageCircle size={13} /> WhatsApp
+                        <a
+                          href={`https://wa.me/${agent.phone.replace(/[^0-9]/g, '')}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bg-green-500 text-white text-xs py-2 px-4 rounded-full inline-flex items-center justify-center gap-1.5 hover:bg-green-600 transition-colors"
+                        >
+                          <WhatsAppIcon size={14} className="shrink-0" />
+                          WhatsApp
                         </a>
-                        <Link to={`/agents/${agent.id}`} className="btn-outline-navy text-xs py-2 px-4">View Profile</Link>
+                        <Link to={`/agents/${agent.id}`} className="btn-outline-navy text-xs py-2 px-4 inline-flex items-center justify-center">
+                          View Profile
+                        </Link>
                       </div>
                     </div>
                   </div>
