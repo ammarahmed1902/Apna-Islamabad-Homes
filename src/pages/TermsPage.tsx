@@ -9,7 +9,7 @@ export default function TermsPage() {
         crumbs={[{ label: 'Terms & Conditions' }]}
         title="Terms & Conditions"
         subtitle={`Terms governing use of the ${COMPANY.name} website and services.`}
-        image="https://images.pexels.com/photos/618158/pexels-photo-618158.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        image="/logo-footer.png"
       />
       <FadeInSection>
         <section className="section-pad">

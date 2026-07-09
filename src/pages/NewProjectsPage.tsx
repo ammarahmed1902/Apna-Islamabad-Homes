@@ -12,11 +12,13 @@ import FadeInSection from '../components/FadeInSection';
 import Accordion from '../components/Accordion';
 import { NEW_PROJECTS } from '../data';
 
-const PAYMENT_PLANS = [
-  { project: 'Islamabad Heights', down: '20%', installments: '48 Monthly', possession: 'Q4 2026', price: 'PKR 2.5 Crore' },
-  { project: 'DHA Business Park', down: '25%', installments: '36 Monthly', possession: 'Q2 2027', price: 'PKR 5 Crore' },
-  { project: 'Bahria Luxury Villas', down: '30%', installments: '24 Monthly', possession: 'Q1 2026', price: 'PKR 4.8 Crore' },
-];
+const PAYMENT_PLANS = NEW_PROJECTS.map(project => ({
+  project: project.name,
+  down: 'Contact',
+  installments: 'Custom plan',
+  possession: project.completion,
+  price: project.priceFrom,
+}));
 
 const BOOKING_STEPS = [
   { step: 1, title: 'Choose Unit', desc: 'Browse available floor plans and select your unit.' },
@@ -27,21 +29,21 @@ const BOOKING_STEPS = [
 ];
 
 const AMENITY_ICONS: Record<string, string> = {
-  Pool: '🏊',
-  Gym: '💪',
-  Mosque: '🕌',
-  Parks: '🌳',
-  Security: '🔒',
-  'Community Center': '🏢',
-  Parking: '🅿️',
-  'Conference Center': '📊',
-  'Food Court': '🍽️',
-  'School Nearby': '🏫',
+  Pool: 'ðŸŠ',
+  Gym: 'ðŸ’ª',
+  Mosque: 'ðŸ•Œ',
+  Parks: 'ðŸŒ³',
+  Security: 'ðŸ”’',
+  'Community Center': 'ðŸ¢',
+  Parking: 'ðŸ…¿ï¸',
+  'Conference Center': 'ðŸ“Š',
+  'Food Court': 'ðŸ½ï¸',
+  'School Nearby': 'ðŸ«',
 };
 
 const FAQ_ITEMS = [
   { question: 'How do I book a unit in a new project?', answer: 'You can book a unit by visiting our office or filling out the online booking form. A reservation fee is required to hold the unit while documents are processed.' },
-  { question: 'What payment options are available?', answer: 'We offer flexible payment plans including down payment + monthly/quarterly installments. Plans vary per project — contact us for details.' },
+  { question: 'What payment options are available?', answer: 'We offer flexible payment plans including down payment + monthly/quarterly installments. Plans vary per project â€” contact us for details.' },
   { question: 'When is the possession date?', answer: 'Possession dates vary per project and are clearly stated in the sale agreement. Our team keeps buyers updated on construction progress.' },
   { question: 'Is the investment secure?', answer: 'All projects we list are from verified, credible developers with a proven track record. Legal documentation is verified before listing.' },
 ];
@@ -51,14 +53,7 @@ export default function NewProjectsPage() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'Ongoing' | 'Upcoming' | 'Completed'>('Ongoing');
 
-  const GALLERY_IMAGES = [
-    'https://images.pexels.com/photos/1105754/pexels-photo-1105754.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=800',
-  ];
+  const GALLERY_IMAGES = NEW_PROJECTS.map(project => project.image);
 
   const filtered = NEW_PROJECTS.filter(p =>
     activeTab === 'Completed' ? false : p.status === activeTab
@@ -70,7 +65,7 @@ export default function NewProjectsPage() {
         crumbs={[{ label: 'New Projects' }]}
         title="New Projects in Islamabad"
         subtitle="Exclusive early-access opportunities in Islamabad's most anticipated residential and commercial developments."
-        image="https://images.pexels.com/photos/1105754/pexels-photo-1105754.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        image={NEW_PROJECTS[0]?.image}
       />
 
       {/* FILTER BAR */}
@@ -80,9 +75,7 @@ export default function NewProjectsPage() {
             <input className="input-field text-sm max-w-xs" placeholder="Location" aria-label="Location" />
             <select className="input-field text-sm w-auto" aria-label="Developer">
               <option>Developer</option>
-              <option>Capital Developers</option>
-              <option>DHA Islamabad</option>
-              <option>Bahria Town</option>
+              <option>Apna Islamabad Homes</option>
             </select>
             <select className="input-field text-sm w-auto" aria-label="Project type">
               <option>Project Type</option>
@@ -124,10 +117,10 @@ export default function NewProjectsPage() {
               </div>
             </div>
 
-            {filtered.length === 0 && activeTab === 'Completed' && (
+            {filtered.length === 0 && (
               <div className="text-center py-16 text-gray-400">
                 <Building size={48} className="mx-auto mb-4 opacity-30" />
-                <p>Completed projects coming soon</p>
+                <p>{activeTab === 'Completed' ? 'Completed projects coming soon' : 'Projects will appear after clean original images are approved'}</p>
               </div>
             )}
 

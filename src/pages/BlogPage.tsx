@@ -28,7 +28,7 @@ export default function BlogPage() {
         crumbs={[{ label: 'Blog' }]}
         title="Insights & Market News"
         subtitle="Explore Islamabad real estate guides, investment strategies, and market trends from our expert team."
-        image="https://images.pexels.com/photos/937481/pexels-photo-937481.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        image="/logo-footer.png"
       />
 
       {/* SEARCH */}
@@ -117,7 +117,7 @@ export default function BlogPage() {
                   <div className="p-5 flex flex-col flex-1">
                     <div className="flex items-center gap-3 text-xs text-gray-400 mb-3">
                       <span className="flex items-center gap-1"><User size={11} /> {post.author}</span>
-                      <span>·</span>
+                      <span>|</span>
                       <span className="flex items-center gap-1"><Clock size={11} /> {post.readTime}</span>
                     </div>
                     <h3 className="font-poppins font-semibold text-[#0A2342] text-base mb-2 group-hover:text-[#D4AF37] transition-colors line-clamp-2 flex-1">

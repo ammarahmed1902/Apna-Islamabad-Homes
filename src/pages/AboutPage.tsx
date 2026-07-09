@@ -9,7 +9,7 @@ import OfficeMap from '../components/OfficeMap';
 import FadeInSection from '../components/FadeInSection';
 import AnimatedCounter from '../components/AnimatedCounter';
 import TestimonialCard from '../components/TestimonialCard';
-import { AGENTS, TESTIMONIALS, COMPANY } from '../data';
+import { TESTIMONIALS, COMPANY } from '../data';
 
 const TIMELINE = [
   { year: '2012', title: 'Company Founded', desc: 'Apna Islamabad Homes was established in F-7 Markaz to serve Islamabad\'s growing real estate market.' },
@@ -29,12 +29,6 @@ const CORE_VALUES = [
   { icon: Users, title: 'Community', desc: 'Building Islamabad\'s property community with pride.' },
 ];
 
-const GALLERY = [
-  'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=600',
-  'https://images.pexels.com/photos/3756679/pexels-photo-3756679.jpeg?auto=compress&cs=tinysrgb&w=600',
-  'https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=600',
-  'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=600',
-];
 
 const PARTNERS = [
   'Capital Developers', 'DHA Islamabad', 'Bahria Town', 'Finca Bank', 'MCB Bank',
@@ -47,8 +41,8 @@ export default function AboutPage() {
       <PageHero
         crumbs={[{ label: 'About Us' }]}
         title="About Apna Islamabad Homes"
-        subtitle="Trust • Invest • Grow — Your trusted real estate partner since 2012."
-        image="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        subtitle="Trust | Invest | Grow - Your trusted real estate partner since 2012."
+        image="/logo-footer.png"
       />
 
       {/* COMPANY STORY */}
@@ -64,10 +58,10 @@ export default function AboutPage() {
                   Founded in 2012 in F-7 Markaz, Islamabad, Apna Islamabad Homes began with a singular vision: to redefine real estate services in Pakistan's capital by placing trust, transparency, and client success at the center of every interaction. Today, our headquarters at {COMPANY.address} serves clients across the city.
                 </p>
                 <p className="text-gray-600 leading-relaxed mb-4">
-                  What started as a small boutique agency with 5 dedicated agents has grown into Islamabad's most recognized real estate brand — with over 40 professional consultants, a proven track record of 500+ properties sold, and a client satisfaction rate that speaks for itself.
+                  What started as a small boutique agency with 5 dedicated agents has grown into Islamabad's most recognized real estate brand - with over 40 professional consultants, a proven track record of 500+ properties sold, and a client satisfaction rate that speaks for itself.
                 </p>
                 <p className="text-gray-600 leading-relaxed mb-6">
-                  We serve buyers, sellers, investors, tenants, and developers across Islamabad's finest sectors — from the verdant streets of F-6 to the prestigious corridors of DHA, Bahria Town, and Blue Area's commercial heartland.
+                  We serve buyers, sellers, investors, tenants, and developers across Islamabad's finest sectors - from the verdant streets of F-6 to the prestigious corridors of DHA, Bahria Town, and Blue Area's commercial heartland.
                 </p>
                 <Link to="/contact" className="btn-gold">
                   Get In Touch <ArrowRight size={16} />
@@ -76,7 +70,7 @@ export default function AboutPage() {
               <div className="relative">
                 <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-luxury-lg">
                   <img
-                    src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    src="/logo-footer.png"
                     alt="Apna Islamabad Homes team"
                     className="w-full h-full object-cover"
                     loading="lazy"
@@ -104,7 +98,7 @@ export default function AboutPage() {
                 <h3 className="font-poppins font-bold text-2xl mb-4">Our Mission</h3>
                 <div className="w-12 h-0.5 bg-[#D4AF37] mb-5" />
                 <p className="text-white/80 leading-relaxed">
-                  To be Islamabad's most trusted real estate platform — connecting people with their dream properties through verified listings, expert guidance, and an unwavering commitment to transparency and client satisfaction.
+                  To be Islamabad's most trusted real estate platform - connecting people with their dream properties through verified listings, expert guidance, and an unwavering commitment to transparency and client satisfaction.
                 </p>
               </div>
               <div className="bg-white rounded-2xl p-8 shadow-luxury">
@@ -114,7 +108,7 @@ export default function AboutPage() {
                 <h3 className="font-poppins font-bold text-[#0A2342] text-2xl mb-4">Our Vision</h3>
                 <div className="gold-divider-left mb-5" />
                 <p className="text-gray-600 leading-relaxed">
-                  To transform how Pakistan experiences real estate — building a future where every family can find their dream home, every investor can build lasting wealth, and every property transaction is a positive, empowering experience.
+                  To transform how Pakistan experiences real estate - building a future where every family can find their dream home, every investor can build lasting wealth, and every property transaction is a positive, empowering experience.
                 </p>
               </div>
             </div>
@@ -193,7 +187,7 @@ export default function AboutPage() {
             {[
               { end: 500, suffix: '+', label: 'Properties Sold' },
               { end: 350, suffix: '+', label: 'Happy Clients' },
-              { end: 40, suffix: '+', label: 'Professional Agents' },
+              { end: 15, suffix: '+', label: 'Prime Areas' },
               { end: 12, suffix: '+', label: 'Years Experience' },
             ].map((stat, i) => (
               <FadeInSection key={stat.label} delay={i * 100}>
@@ -208,39 +202,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* MEET THE TEAM */}
-      <FadeInSection>
-        <section className="section-pad">
-          <div className="container-luxury">
-            <div className="text-center mb-12">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Our People</p>
-              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Meet the Team</h2>
-              <div className="gold-divider mt-2" />
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {AGENTS.slice(0, 3).map((agent, i) => (
-                <FadeInSection key={agent.id} delay={i * 100}>
-                  <div className="card-luxury p-6 text-center">
-                    <img
-                      src={agent.photo}
-                      alt={agent.name}
-                      className="w-20 h-20 rounded-full object-cover mx-auto mb-4 border-4 border-[#D4AF37]/20"
-                      loading="lazy"
-                    />
-                    <h3 className="font-poppins font-bold text-[#0A2342] mb-1">{agent.name}</h3>
-                    <p className="text-[#D4AF37] font-semibold text-sm mb-2">{agent.title}</p>
-                    <p className="text-gray-500 text-xs leading-relaxed">{agent.experience} experience · {agent.deals}</p>
-                  </div>
-                </FadeInSection>
-              ))}
-            </div>
-            <div className="text-center mt-10">
-              <Link to="/agents" className="btn-navy">Meet All Agents <ArrowRight size={16} /></Link>
-            </div>
-          </div>
-        </section>
-      </FadeInSection>
 
       {/* TESTIMONIALS */}
       <FadeInSection>
@@ -286,29 +247,9 @@ export default function AboutPage() {
         </section>
       </FadeInSection>
 
-      {/* OFFICE GALLERY */}
-      <FadeInSection>
-        <section className="section-pad bg-[#F8F9FB]">
-          <div className="container-luxury">
-            <div className="text-center mb-10">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Behind the Scenes</p>
-              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl mb-3">Office Gallery</h2>
-              <div className="gold-divider mt-2" />
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {GALLERY.map((img, i) => (
-                <div key={i} className="aspect-square rounded-2xl overflow-hidden hover:shadow-luxury transition-all">
-                  <img src={img} alt={`Office gallery ${i + 1}`} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </FadeInSection>
-
       <CTABand
         title="Let's Build Your Real Estate Journey Together"
-        subtitle="Whether you're buying, selling, renting, or investing — our team is ready to help."
+        subtitle="Whether you're buying, selling, renting, or investing - our team is ready to help."
         primaryLabel="Contact Us"
         primaryPath="/contact"
         secondaryLabel="Explore Properties"

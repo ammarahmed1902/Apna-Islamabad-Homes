@@ -11,10 +11,9 @@ import WhatsAppIcon from './WhatsAppIcon';
 
 const navLinks = [
   { label: 'Home', path: '/' },
-  { label: 'Buy', path: '/buy' },
+  { label: 'Buying Property', path: '/buy' },
   { label: 'Commercial', path: '/commercial' },
   { label: 'New Projects', path: '/new-projects' },
-  { label: 'Agents', path: '/agents' },
   { label: 'Blog', path: '/blog' },
   { label: 'About', path: '/about' },
   { label: 'Contact', path: '/contact' },
@@ -70,17 +69,13 @@ export default function Header() {
               <Phone size={13} className="text-[#D4AF37]" />
               {COMPANY.phone}
             </a>
-            <a href={`tel:${stripPhone(COMPANY.phone2)}`} className="flex items-center gap-1.5 hover:text-[#D4AF37] transition-colors">
-              <Phone size={13} className="text-[#D4AF37]" />
-              {COMPANY.phone2}
-            </a>
             <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-1.5 hover:text-[#D4AF37] transition-colors">
               <Mail size={13} className="text-[#D4AF37]" />
               {COMPANY.email}
             </a>
             <span className="flex items-center gap-1.5">
               <Clock size={13} className="text-[#D4AF37]" />
-              {COMPANY.hours}
+              <span className="font-medium tracking-[0.01em]">{COMPANY.hours}</span>
             </span>
           </div>
           <div className="flex items-center gap-3">

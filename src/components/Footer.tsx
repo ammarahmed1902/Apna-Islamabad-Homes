@@ -69,10 +69,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <Link to="/" className="inline-block mb-5">
-              <Logo src="/logo-footer.png" className="h-20 sm:h-24 w-auto max-w-[240px]" />
-            </Link>
-            <p className="text-[#0A2342] font-semibold text-base mb-4">{COMPANY.tagline}</p>
+            <Link to="/" className="inline-flex items-center mb-5"><Logo src="/logo-header.png" className="h-14 w-auto max-w-[140px]" alt="Apna Islamabad Homes" /></Link>
+            <p className="font-poppins text-[#0A2342] font-bold text-lg leading-tight mb-1">{COMPANY.tagline}</p>
+            <p className="text-[#475569] text-sm font-medium mb-4">Apna Islamabad Homes</p>
             <p className="text-[#475569] text-sm leading-relaxed mb-6">
               Your trusted partner for buying, selling, renting, and investing in premium real estate across Islamabad. Serving clients with integrity, expertise, and unmatched commitment since 2012.
             </p>
@@ -119,7 +118,6 @@ export default function Footer() {
                 { label: 'Buy Properties', path: '/buy' },
                 { label: 'Commercial', path: '/commercial' },
                 { label: 'New Projects', path: '/new-projects' },
-                { label: 'Our Agents', path: '/agents' },
                 { label: 'Blog', path: '/blog' },
               ].map(l => (
                 <li key={l.path}>
@@ -182,7 +180,7 @@ export default function Footer() {
       <div className="border-t border-gray-100 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-[#94A3B8] text-sm text-center">
-            © 2026 Apna Islamabad Homes. All Rights Reserved.
+            Copyright 2026 Apna Islamabad Homes. All Rights Reserved.
           </p>
         </div>
       </div>

@@ -4,7 +4,7 @@ const DEFAULT_TITLE = 'Apna Islamabad Homes | Luxury Real Estate in Islamabad';
 const DEFAULT_DESCRIPTION =
   'Buy, rent, and invest in premium properties in Islamabad. Verified luxury villas, apartments, plots, and commercial properties with expert guidance.';
 const DEFAULT_IMAGE =
-  'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1200';
+  '/logo-footer.png';
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
   const selector = attr === 'name' ? `meta[name="${key}"]` : `meta[property="${key}"]`;

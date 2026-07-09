@@ -1,4 +1,4 @@
-import { PROPERTIES } from '../data';
+﻿import { PROPERTIES } from '../data';
 
 export type PropertyCategory = 'buy' | 'rent' | 'commercial';
 export type Property = (typeof PROPERTIES)[number];
@@ -17,7 +17,7 @@ export function isPropertyVerified(p: { badge?: string; badge2?: string }) {
   return p.badge === 'Verified' || p.badge2 === 'Verified';
 }
 
-export function amenityMatches(propertyAmenities: string[], filterAmenity: string) {
+export function amenityMatches(propertyAmenities: readonly string[], filterAmenity: string) {
   const norm = (s: string) => s.toLowerCase().replace(/^swimming /, '');
   return propertyAmenities.some(
     a => norm(a).includes(norm(filterAmenity)) || norm(filterAmenity).includes(norm(a)),
@@ -64,8 +64,8 @@ export function filterProperties(category: PropertyCategory, filters: ListingFil
 
 export function sortProperties(properties: Property[], sortBy: string) {
   return [...properties].sort((a, b) => {
-    if (sortBy === 'Price Low–High') return a.priceNum - b.priceNum;
-    if (sortBy === 'Price High–Low') return b.priceNum - a.priceNum;
+    if (sortBy === 'Price Lowâ€“High') return a.priceNum - b.priceNum;
+    if (sortBy === 'Price Highâ€“Low') return b.priceNum - a.priceNum;
     if (sortBy === 'Largest Area') return (b.areaNum ?? 0) - (a.areaNum ?? 0);
     if (sortBy === 'Most Popular') {
       const popularity = (p: Property) =>

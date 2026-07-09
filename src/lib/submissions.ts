@@ -1,7 +1,7 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { isValidEmail, isValidPhone } from './validation';
 
-export type FormType = 'contact' | 'agent_inquiry' | 'property_listing' | 'property_inquiry' | 'newsletter';
+export type FormType = 'contact' | 'property_listing' | 'property_inquiry' | 'newsletter';
 
 let supabase: SupabaseClient | null = null;
 
@@ -54,17 +54,6 @@ export function validatePropertyInquiry(data: {
   message: string;
 }) {
   return validateContactForm(data);
-}
-
-export function validateAgentInquiry(data: {
-  name: string;
-  phone: string;
-  email: string;
-  message: string;
-}) {
-  const errors = validateContactForm({ ...data, message: data.message.trim() || '' });
-  if (!data.message.trim()) errors.message = 'Please describe what you are looking for.';
-  return errors;
 }
 
 export function validateListingStep(step: number, form: Record<string, unknown>): Record<string, string> {

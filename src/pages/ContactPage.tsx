@@ -15,11 +15,11 @@ import { COMPANY } from '../data';
 const EMPTY_FORM = { name: '', email: '', phone: '', subject: '', interest: '', message: '' };
 
 const FAQ_ITEMS = [
-  { question: 'How quickly will I receive a response?', answer: 'Our team responds to all inquiries within 2-4 business hours during working hours (Mon–Sat, 9 AM–7 PM). WhatsApp messages are typically answered fastest.' },
-  { question: 'How can I speak directly with a specific agent?', answer: 'Visit our Agents page to find specific agents, or mention the agent\'s name in your contact form message and we\'ll route your inquiry directly to them.' },
+  { question: 'How quickly will I receive a response?', answer: 'Our team responds to all inquiries within 2-4 business hours during working hours (Mon-Sat, 9 AM-7 PM). WhatsApp messages are typically answered fastest.' },
+  { question: 'How can I speak with someone on your team?', answer: 'Use our contact form, call us directly, or message us on WhatsApp. Mention your property interest and our team will route your inquiry to the right specialist.' },
   { question: 'Do you charge a consultation fee?', answer: 'No, initial consultations are completely free of charge. Our team is happy to discuss your property needs without any obligation.' },
-  { question: 'Can I visit the office without an appointment?', answer: `Yes! Our office at ${COMPANY.address} is open Mon–Sat, 9 AM–7 PM. Walk-ins are welcome, though an appointment ensures an agent is available for you.` },
-  { question: 'Do you serve areas outside Islamabad?', answer: 'Currently we specialize in Islamabad. We are expanding to Rawalpindi and other regions — contact us for your specific requirements.' },
+  { question: 'Can I visit the office without an appointment?', answer: `Yes! Our office at ${COMPANY.address} is open Mon-Sat, 9 AM-7 PM. Walk-ins are welcome, though an appointment ensures a consultant is available for you.` },
+  { question: 'Do you serve areas outside Islamabad?', answer: 'Currently we specialize in Islamabad. We are expanding to Rawalpindi and other regions - contact us for your specific requirements.' },
 ];
 
 const SOCIALS: Array<
@@ -74,8 +74,8 @@ export default function ContactPage() {
       <PageHero
         crumbs={[{ label: 'Contact Us' }]}
         title="Contact Us"
-        subtitle="We're here to help with all your real estate needs — reach out anytime."
-        image="https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        subtitle="We're here to help with all your real estate needs - reach out anytime."
+        image="/logo-footer.png"
       />
 
       {/* CONTACT INFO CARDS */}
@@ -173,7 +173,7 @@ export default function ContactPage() {
                           required
                           type="tel"
                           className="input-field"
-                          placeholder="+92 336 1114323"
+                          placeholder="+92 336 5428526"
                           value={form.phone}
                           onChange={e => setForm({...form, phone: e.target.value})}
                           aria-required="true"

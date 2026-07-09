@@ -7,12 +7,11 @@ import {
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import PropertyCard from '../components/PropertyCard';
-import AgentCard from '../components/AgentCard';
 import TestimonialCard from '../components/TestimonialCard';
 import CTABand from '../components/CTABand';
 import OfficeMap from '../components/OfficeMap';
 import FadeInSection from '../components/FadeInSection';
-import { AGENTS, TESTIMONIALS } from '../data';
+import { PROPERTIES, TESTIMONIALS } from '../data';
 import PageMeta from '../components/PageMeta';
 import { filterProperties, sortProperties, isPropertyVerified } from '../lib/propertyListings';
 
@@ -25,29 +24,13 @@ const WHY_BUY = [
   { icon: Users, title: 'Property Evaluation', desc: 'Accurate market-based property valuations.' },
 ];
 
-const INVESTMENT_OPPORTUNITIES = [
-  {
-    title: 'Luxury Villas in DHA',
-    roi: '12%',
-    from: 'PKR 7 Crore',
-    desc: 'Premium residential villas with high capital appreciation potential.',
-    image: 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800',
-  },
-  {
-    title: 'Commercial Shops, Blue Area',
-    roi: '15%',
-    from: 'PKR 3 Crore',
-    desc: 'Prime commercial retail units in Islamabad\'s business district.',
-    image: 'https://images.pexels.com/photos/325185/pexels-photo-325185.jpeg?auto=compress&cs=tinysrgb&w=800',
-  },
-  {
-    title: 'Luxury Apartments, Gulberg Greens',
-    roi: '10%',
-    from: 'PKR 2.5 Crore',
-    desc: 'High-end residential apartments in a premium gated community.',
-    image: 'https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=800',
-  },
-];
+const INVESTMENT_OPPORTUNITIES = PROPERTIES.filter(p => p.category === 'buy').slice(0, 3).map(p => ({
+  title: p.title,
+  roi: p.badge === 'Hot Property' ? 'High' : 'Live',
+  from: p.price,
+  desc: p.description,
+  image: p.image,
+}));
 
 const GUIDES = [
   { title: 'How to Buy Property in Islamabad', desc: 'Step-by-step guide to navigating the Islamabad property market.' },
@@ -56,8 +39,8 @@ const GUIDES = [
 ];
 
 const AREAS = ['F-6', 'F-7', 'F-8', 'DHA Phase I', 'DHA Phase II', 'Bahria Town', 'Gulberg Greens', 'Blue Area', 'Bani Gala', 'E-7', 'G-6', 'G-7'];
-const PROP_TYPES = ['House', 'Apartment', 'Penthouse', 'Farmhouse', 'Residential Plot', 'Commercial Plaza', 'Office', 'Shop'];
-const STATUSES = ['Ready to Move', 'New Listing', 'Featured', 'Luxury'];
+const PROP_TYPES = ['House', 'Apartment', 'Office', 'Plot'];
+const STATUSES = ['New Listing', 'Featured', 'Hot Property', 'Verified'];
 const AMENITIES = ['Swimming Pool', 'Garden', 'Servant Quarter', 'Basement', 'Solar System', 'Parking', 'Security', 'Gym', 'Elevator'];
 
 export default function BuyPage() {
@@ -124,14 +107,14 @@ export default function BuyPage() {
   return (
     <main>
       <PageMeta
-        title="Buy Properties"
-        description="Browse verified luxury homes, apartments, plots, and commercial properties for sale in Islamabad."
+        title="Buying Property"
+        description="Browse the latest buying property listings and verified sale opportunities in Islamabad."
       />
       <PageHero
-        crumbs={[{ label: 'Buy Properties' }]}
-        title="Buy Properties"
-        subtitle="Browse verified luxury homes, apartments, plots, and commercial properties in Islamabad."
-        image="https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        crumbs={[{ label: 'Buying Property' }]}
+        title="Buying Property"
+        subtitle="Latest sale listings with clean approved media and current property details."
+        image={PROPERTIES[0]?.image}
       />
 
       <section className="section-pad">
@@ -173,7 +156,7 @@ export default function BuyPage() {
               />
               <button type="button" className="btn-gold justify-center" onClick={applySearch}>
                 <Search size={16} />
-                Search Properties
+                Search Buying Property
               </button>
             </div>
           </div>
@@ -243,7 +226,7 @@ export default function BuyPage() {
                 {/* Price Range */}
                 <div className="mb-5">
                   <label className="text-sm font-semibold text-[#0A2342] block mb-2">
-                    Price Range: PKR {minPrice}–{maxPrice} Crore
+                    Price Range: PKR {minPrice}-{maxPrice} Crore
                   </label>
                   <div className="space-y-2">
                     <input
@@ -355,7 +338,7 @@ export default function BuyPage() {
                     onChange={e => setSortBy(e.target.value)}
                     aria-label="Sort by"
                   >
-                    {['Newest', 'Price Low–High', 'Price High–Low', 'Most Popular', 'Largest Area'].map(o => (
+                    {['Newest', 'Price Low-High', 'Price High-Low', 'Most Popular', 'Largest Area'].map(o => (
                       <option key={o}>{o}</option>
                     ))}
                   </select>
@@ -401,7 +384,7 @@ export default function BuyPage() {
               {pageProps.length === 0 && (
                 <div className="text-center py-20 text-gray-400">
                   <Search size={48} className="mx-auto mb-4 opacity-30" />
-                  <p className="text-lg font-medium">No properties found</p>
+                  <p className="text-lg font-medium">No buying properties found</p>
                   <p className="text-sm">Try adjusting your filters</p>
                 </div>
               )}
@@ -416,7 +399,7 @@ export default function BuyPage() {
           <div className="container-luxury">
             <div className="text-center mb-12">
               <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">ROI Focused</p>
-              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Featured Investment Opportunities</h2>
+              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Latest Property Opportunities</h2>
               <div className="gold-divider mt-2" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -469,26 +452,6 @@ export default function BuyPage() {
                       <p className="text-gray-500 text-sm">{item.desc}</p>
                     </div>
                   </div>
-                </FadeInSection>
-              ))}
-            </div>
-          </div>
-        </section>
-      </FadeInSection>
-
-      {/* BUYING CONSULTANTS */}
-      <FadeInSection>
-        <section className="section-pad bg-[#F8F9FB]">
-          <div className="container-luxury">
-            <div className="text-center mb-12">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Expert Team</p>
-              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Meet Our Buying Consultants</h2>
-              <div className="gold-divider mt-2" />
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {AGENTS.slice(0, 3).map((agent, i) => (
-                <FadeInSection key={agent.id} delay={i * 100}>
-                  <AgentCard agent={agent} />
                 </FadeInSection>
               ))}
             </div>

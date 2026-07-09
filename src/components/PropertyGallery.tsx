@@ -1,8 +1,8 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface Props {
-  images: string[];
+  images: readonly string[];
   title: string;
 }
 
@@ -21,7 +21,7 @@ export default function PropertyGallery({ images, title }: Props) {
       <div className="relative rounded-2xl overflow-hidden shadow-luxury group">
         <img
           src={safeImages[active]}
-          alt={`${title} — photo ${active + 1} of ${safeImages.length}`}
+          alt={`${title} - photo ${active + 1} of ${safeImages.length}`}
           className="w-full h-80 md:h-[420px] object-cover"
         />
         {safeImages.length > 1 && (

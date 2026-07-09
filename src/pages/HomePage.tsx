@@ -7,47 +7,39 @@ import {
 } from 'lucide-react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import PropertyCard from '../components/PropertyCard';
-import AgentCard from '../components/AgentCard';
 import TestimonialCard from '../components/TestimonialCard';
 import AnimatedCounter from '../components/AnimatedCounter';
 import FadeInSection from '../components/FadeInSection';
 import CTABand from '../components/CTABand';
 import OfficeMap from '../components/OfficeMap';
 import PageMeta from '../components/PageMeta';
-import { PROPERTIES, AGENTS, TESTIMONIALS, BLOG_POSTS, COMPANY } from '../data';
+import { PROPERTIES, TESTIMONIALS, BLOG_POSTS, COMPANY } from '../data';
 
-const HERO_SLIDES = [
-  {
-    image: 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1920',
-    title: 'Find Your Dream Home',
-    subtitle: "In The Heart of Islamabad",
-    tag: 'Premium Properties',
-  },
-  {
-    image: 'https://images.pexels.com/photos/1105754/pexels-photo-1105754.jpeg?auto=compress&cs=tinysrgb&w=1920',
-    title: 'Invest in Islamabad',
-    subtitle: "Pakistan's Fastest Growing Real Estate Market",
-    tag: 'Smart Investments',
-  },
-  {
-    image: 'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1920',
-    title: 'Luxury Living Awaits',
-    subtitle: 'Explore Exclusive Villas & Penthouses',
-    tag: 'Luxury Collection',
-  },
-];
+const HERO_SLIDES = PROPERTIES.length > 0
+  ? PROPERTIES.slice(0, 3).map((property, index) => ({
+      image: property.image,
+      title: index === 0 ? 'Latest Buying Property' : index === 1 ? 'Verified Property Listing' : 'Islamabad Property Updates',
+      subtitle: property.location,
+      tag: property.price,
+    }))
+  : [{
+      image: '/logo-footer.png',
+      title: 'Apna Islamabad Homes',
+      subtitle: 'Clean original property images are being verified before public display.',
+      tag: 'Source image review in progress',
+    }];
 
 const CATEGORIES = [
-  { label: 'Buy Property', icon: Home, path: '/buy', color: 'from-blue-600 to-blue-800', count: '120+ Listings' },
-  { label: 'Commercial', icon: Building2, path: '/commercial', color: 'from-amber-600 to-amber-800', count: '45+ Listings' },
-  { label: 'New Projects', icon: TrendingUp, path: '/new-projects', color: 'from-rose-600 to-rose-800', count: '15+ Projects' },
+  { label: 'Buying Property', icon: Home, path: '/buy', color: 'from-blue-600 to-blue-800', count: `${PROPERTIES.filter(p => p.category === 'buy').length} Listings` },
+  { label: 'Commercial', icon: Building2, path: '/commercial', color: 'from-amber-600 to-amber-800', count: `${PROPERTIES.filter(p => p.category === 'commercial').length} Listings` },
+  { label: 'New Projects', icon: TrendingUp, path: '/new-projects', color: 'from-rose-600 to-rose-800', count: '0 Listings' },
 ];
 
 const STATS = [
   { value: 2500, suffix: '+', label: 'Properties Sold', icon: Home },
   { value: 98, suffix: '%', label: 'Client Satisfaction', icon: Star },
   { value: 12, suffix: '+', label: 'Years Experience', icon: Award },
-  { value: 150, suffix: '+', label: 'Expert Agents', icon: Users },
+  { value: 15, suffix: '+', label: 'Prime Areas', icon: Users },
 ];
 
 const SERVICES = [
@@ -57,14 +49,17 @@ const SERVICES = [
   { icon: CheckCircle, title: 'Legal Assistance', desc: 'Complete legal documentation, title verification, and transfer support included.' },
 ];
 
-const AREAS = [
-  { name: 'F-7 Sector', image: 'https://images.pexels.com/photos/417344/pexels-photo-417344.jpeg?auto=compress&cs=tinysrgb&w=600', count: '18 Properties', price: 'From PKR 12 Crore' },
-  { name: 'DHA Islamabad', image: 'https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=600', count: '32 Properties', price: 'From PKR 6 Crore' },
-  { name: 'Bahria Town', image: 'https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=600', count: '45 Properties', price: 'From PKR 4 Crore' },
-  { name: 'Blue Area', image: 'https://images.pexels.com/photos/260931/pexels-photo-260931.jpeg?auto=compress&cs=tinysrgb&w=600', count: '28 Properties', price: 'From PKR 5 Crore' },
-  { name: 'Gulberg Greens', image: 'https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=600', count: '22 Properties', price: 'From PKR 3.5 Crore' },
-  { name: 'Bani Gala', image: 'https://images.pexels.com/photos/209296/pexels-photo-209296.jpeg?auto=compress&cs=tinysrgb&w=600', count: '12 Properties', price: 'From PKR 20 Crore' },
-];
+const AREAS = Array.from(
+  new Map(PROPERTIES.map(property => {
+    const name = property.location.split(',').slice(-2, -1)[0]?.trim() || property.location.split(',')[0].trim();
+    return [name, {
+      name,
+      image: property.image,
+      count: `${PROPERTIES.filter(p => p.location.includes(name)).length} Listings`,
+      price: `From ${property.price}`,
+    }];
+  })).values(),
+).slice(0, 6);
 
 export default function HomePage() {
   const [slide, setSlide] = useState(0);
@@ -93,7 +88,7 @@ export default function HomePage() {
   return (
     <>
       <PageMeta />
-      {/* ── Hero ── */}
+      {/* -- Hero -- */}
       <section className="relative min-h-[100dvh] sm:min-h-[600px] overflow-hidden">
         {HERO_SLIDES.map((s, i) => (
           <div
@@ -159,7 +154,7 @@ export default function HomePage() {
               <div className="flex-1 flex items-center gap-2 bg-white rounded-xl px-4 py-3 min-w-0">
                 <MapPin size={18} className="text-[#D4AF37] shrink-0" />
                 <input
-                  placeholder="Search by area, project, or property type…"
+                  placeholder="Search by area, project, or property type..."
                   className="flex-1 min-w-0 text-sm text-gray-700 outline-none bg-transparent placeholder-gray-400"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
@@ -174,7 +169,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Categories ── */}
+      {/* -- Categories -- */}
       <FadeInSection>
         <section className="section-pad bg-white">
           <div className="container-luxury">
@@ -206,7 +201,7 @@ export default function HomePage() {
         </section>
       </FadeInSection>
 
-      {/* ── Stats ── */}
+      {/* -- Stats -- */}
       <section className="py-16 bg-gradient-to-r from-[#0A2342] to-[#0d2d55] text-white">
         <div className="container-luxury">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
@@ -225,7 +220,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Featured Properties ── */}
+      {/* -- Featured Properties -- */}
       <FadeInSection>
         <section className="section-pad bg-gray-50">
           <div className="container-luxury">
@@ -238,14 +233,21 @@ export default function HomePage() {
                 View All <ArrowRight size={16} />
               </Link>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featuredProps.map(p => <PropertyCard key={p.id} property={p} />)}
-            </div>
+            {featuredProps.length > 0 ? (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {featuredProps.map(p => <PropertyCard key={p.id} property={p} />)}
+              </div>
+            ) : (
+              <div className="text-center py-16 text-gray-400 bg-white rounded-2xl border border-gray-100">
+                <p className="text-lg font-medium">Property images are under source review</p>
+                <p className="text-sm mt-1">Listings will appear after clean original images are available.</p>
+              </div>
+            )}
           </div>
         </section>
       </FadeInSection>
 
-      {/* ── Popular Areas ── */}
+      {/* -- Popular Areas -- */}
       <FadeInSection>
         <section className="section-pad bg-white">
           <div className="container-luxury">
@@ -254,24 +256,31 @@ export default function HomePage() {
               <h2 className="font-poppins font-bold text-[#0A2342] text-2xl sm:text-3xl md:text-4xl mb-3">Popular Areas in Islamabad</h2>
               <p className="text-gray-500 max-w-xl mx-auto">Browse prime real estate in Islamabad's most sought-after neighbourhoods</p>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {AREAS.map(area => (
-                <Link key={area.name} to="/buy" className="group relative overflow-hidden rounded-2xl h-56 block shadow-md hover:shadow-xl transition-all hover:-translate-y-1">
-                  <img src={area.image} alt={area.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A2342]/90 via-[#0A2342]/30 to-transparent" />
-                  <div className="absolute bottom-0 left-0 p-5 text-white">
-                    <h3 className="font-poppins font-bold text-xl">{area.name}</h3>
-                    <p className="text-white/70 text-sm">{area.count}</p>
-                    <p className="text-[#D4AF37] text-sm font-semibold mt-1">{area.price}</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
+            {AREAS.length > 0 ? (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {AREAS.map(area => (
+                  <Link key={area.name} to="/buy" className="group relative overflow-hidden rounded-2xl h-56 block shadow-md hover:shadow-xl transition-all hover:-translate-y-1">
+                    <img src={area.image} alt={area.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A2342]/90 via-[#0A2342]/30 to-transparent" />
+                    <div className="absolute bottom-0 left-0 p-5 text-white">
+                      <h3 className="font-poppins font-bold text-xl">{area.name}</h3>
+                      <p className="text-white/70 text-sm">{area.count}</p>
+                      <p className="text-[#D4AF37] text-sm font-semibold mt-1">{area.price}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-16 text-gray-400 bg-gray-50 rounded-2xl border border-gray-100">
+                <p className="text-lg font-medium">Areas will return after image approval</p>
+                <p className="text-sm mt-1">Only clean original property photos will be published.</p>
+              </div>
+            )}
           </div>
         </section>
       </FadeInSection>
 
-      {/* ── Services ── */}
+      {/* -- Services -- */}
       <FadeInSection>
         <section className="section-pad bg-gradient-to-br from-gray-50 to-blue-50/30">
           <div className="container-luxury">
@@ -295,30 +304,9 @@ export default function HomePage() {
         </section>
       </FadeInSection>
 
-      {/* ── Agents ── */}
-      <FadeInSection>
-        <section className="section-pad bg-white">
-          <div className="container-luxury">
-            <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
-              <div>
-                <p className="text-[#D4AF37] font-semibold text-sm tracking-widest uppercase mb-1">Our Team</p>
-                <h2 className="font-poppins font-bold text-[#0A2342] text-2xl sm:text-3xl md:text-4xl">Meet Our Top Agents</h2>
-              </div>
-              <Link to="/agents" className="btn-outline-navy flex items-center gap-2 text-sm">
-                All Agents <ArrowRight size={16} />
-              </Link>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {AGENTS.slice(0, 3).map(a => <AgentCard key={a.id} agent={a} />)}
-            </div>
-          </div>
-        </section>
-      </FadeInSection>
-
-      {/* ── Map ── */}
       <OfficeMap />
 
-      {/* ── Testimonials ── */}
+      {/* -- Testimonials -- */}
       <FadeInSection>
         <section className="section-pad bg-gradient-to-br from-[#0A2342] to-[#0d2d55]">
           <div className="container-luxury">
@@ -334,7 +322,7 @@ export default function HomePage() {
         </section>
       </FadeInSection>
 
-      {/* ── Blog ── */}
+      {/* -- Blog -- */}
       <FadeInSection>
         <section className="section-pad bg-white">
           <div className="container-luxury">
@@ -357,9 +345,9 @@ export default function HomePage() {
                   <div className="p-5">
                     <div className="flex items-center gap-2 text-xs text-gray-400 mb-3 flex-wrap">
                       <span>{post.author}</span>
-                      <span>•</span>
+                      <span>|</span>
                       <span>{post.date}</span>
-                      <span>•</span>
+                      <span>|</span>
                       <span>{post.readTime}</span>
                     </div>
                     <h3 className="font-poppins font-bold text-[#0A2342] text-lg leading-snug mb-2 group-hover:text-[#D4AF37] transition-colors line-clamp-2">
@@ -377,7 +365,7 @@ export default function HomePage() {
         </section>
       </FadeInSection>
 
-      {/* ── Contact strip ── */}
+      {/* -- Contact strip -- */}
       <FadeInSection>
         <section className="py-12 bg-gray-50">
           <div className="container-luxury">
@@ -388,7 +376,7 @@ export default function HomePage() {
                   <Phone size={28} className="text-[#D4AF37] hidden sm:block" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-gray-500 text-xs sm:text-sm mb-1">Talk to an Expert — We're Available Now</p>
+                  <p className="text-gray-500 text-xs sm:text-sm mb-1">Talk to an Expert - We're Available Now</p>
                   <a href={`tel:${COMPANY.phone}`} className="font-poppins font-bold text-[#0A2342] text-lg sm:text-2xl hover:text-[#D4AF37] transition-colors break-words">
                     {COMPANY.phone}
                   </a>
@@ -407,7 +395,7 @@ export default function HomePage() {
       </FadeInSection>
 
       <CTABand
-        title="Talk to an Expert — We're Available Now"
+        title="Talk to an Expert - We're Available Now"
         subtitle="Get personalized guidance for buying, renting, or investing in Islamabad real estate."
         primaryLabel="Contact Us"
         primaryPath="/contact"

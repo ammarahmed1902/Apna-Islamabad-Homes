@@ -9,7 +9,7 @@ export default function PrivacyPage() {
         crumbs={[{ label: 'Privacy Policy' }]}
         title="Privacy Policy"
         subtitle={`How ${COMPANY.name} collects, uses, and protects your information.`}
-        image="https://images.pexels.com/photos/618158/pexels-photo-618158.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        image="/logo-footer.png"
       />
       <FadeInSection>
         <section className="section-pad">
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
             </p>
             <h2 className="font-poppins font-bold text-[#0A2342] text-xl mt-8 mb-3">Information We Collect</h2>
             <p className="text-gray-600 leading-relaxed mb-4">
-              We may collect your name, phone number, email address, property preferences, and messages submitted through our contact and agent inquiry forms.
+              We may collect your name, phone number, email address, property preferences, and messages submitted through our contact form.
             </p>
             <h2 className="font-poppins font-bold text-[#0A2342] text-xl mt-8 mb-3">How We Use Your Information</h2>
             <p className="text-gray-600 leading-relaxed mb-4">

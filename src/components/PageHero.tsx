@@ -14,7 +14,7 @@ interface Props {
 }
 
 export default function PageHero({ crumbs, title, subtitle, image }: Props) {
-  const bgImage = image || 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1600';
+  const bgImage = image || '/logo-footer.png';
 
   return (
     <section

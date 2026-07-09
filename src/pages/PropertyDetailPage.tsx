@@ -1,21 +1,18 @@
-import { Link, useParams } from '../router';
-import { MapPin, Bed, Bath, Maximize2, ArrowLeft, Phone, CheckCircle } from 'lucide-react';
+﻿import { Link, useParams } from '../router';
+import { MapPin, Bed, Bath, Maximize2, ArrowLeft, Phone, CheckCircle, UserRound } from 'lucide-react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import PageHero from '../components/PageHero';
-import AgentCard from '../components/AgentCard';
 import PropertyGallery from '../components/PropertyGallery';
 import PropertyEnquiryForm from '../components/PropertyEnquiryForm';
-import FadeInSection from '../components/FadeInSection';
 import CTABand from '../components/CTABand';
 import PageMeta from '../components/PageMeta';
-import { PROPERTIES, AGENTS, COMPANY, getPropertyImages } from '../data';
+import { PROPERTIES, COMPANY, getPropertyImages } from '../data';
 import { listingPathForCategory } from '../lib/propertyListings';
 
 export default function PropertyDetailPage() {
   const { id } = useParams();
   const propertyId = Number(id);
   const property = PROPERTIES.find(p => p.id === propertyId);
-  const agent = property ? AGENTS.find(a => a.id === property.agentId) : undefined;
 
   if (!property) {
     return (
@@ -34,6 +31,8 @@ export default function PropertyDetailPage() {
     property.category === 'commercial' ? 'Back to commercial' :
     'Back to listings';
   const images = getPropertyImages(property);
+  const agentName = 'agentName' in property ? property.agentName : '';
+  const contactInfo = 'contactInfo' in property ? property.contactInfo : '';
 
   return (
     <main>
@@ -114,6 +113,32 @@ export default function PropertyDetailPage() {
                   </ul>
                 </div>
               )}
+
+              {(agentName || contactInfo) && (
+                <div className="bg-gray-50 rounded-2xl p-5 border border-gray-100">
+                  <h2 className="font-poppins font-bold text-[#0A2342] text-xl mb-4">Seller Details</h2>
+                  <div className="grid sm:grid-cols-2 gap-4 text-sm">
+                    {agentName && (
+                      <div className="flex items-start gap-3">
+                        <UserRound size={18} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                        <div>
+                          <p className="text-gray-500">Agent / seller</p>
+                          <p className="font-semibold text-[#0A2342]">{agentName}</p>
+                        </div>
+                      </div>
+                    )}
+                    {contactInfo && (
+                      <div className="flex items-start gap-3">
+                        <Phone size={18} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                        <div>
+                          <p className="text-gray-500">Contact information</p>
+                          <p className="font-semibold text-[#0A2342]">{contactInfo}</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="space-y-6">
@@ -138,13 +163,6 @@ export default function PropertyDetailPage() {
                   <PropertyEnquiryForm propertyId={property.id} propertyTitle={property.title} />
                 </div>
               </div>
-
-              {agent && (
-                <FadeInSection>
-                  <h3 className="font-poppins font-bold text-[#0A2342] mb-4">Listing Agent</h3>
-                  <AgentCard agent={agent} />
-                </FadeInSection>
-              )}
             </div>
           </div>
         </div>

@@ -7,7 +7,7 @@ type Props = {
 export default function Logo({
   src,
   className = 'h-12 w-auto',
-  alt = 'Apna Islamabad Homes — Trust | Invest | Grow',
+  alt = 'Apna Islamabad Homes - Trusted Investment Group',
 }: Props) {
   return (
     <img
