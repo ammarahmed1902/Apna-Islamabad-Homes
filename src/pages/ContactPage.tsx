@@ -45,6 +45,7 @@ export default function ContactPage() {
     const validationErrors = validateContactForm(form);
     if (Object.keys(validationErrors).length) {
       setErrors(validationErrors);
+      document.getElementById(`contact-${Object.keys(validationErrors)[0]}`)?.focus();
       return;
     }
     setErrors({});
@@ -97,7 +98,7 @@ export default function ContactPage() {
                     <div className="min-w-0 flex-1">
                       <div className="font-semibold text-[#0A2342] text-sm mb-0.5">{item.label}</div>
                       {item.href ? (
-                        <a href={item.href} className="text-gray-500 text-sm hover:text-[#D4AF37] transition-colors break-words">{item.value}</a>
+                        <a href={item.href} className="text-gray-500 text-sm hover:text-[#795d08] transition-colors break-words">{item.value}</a>
                       ) : (
                         <span className="text-gray-500 text-sm break-words">{item.value}</span>
                       )}
@@ -117,10 +118,10 @@ export default function ContactPage() {
             <div className="grid lg:grid-cols-2 gap-10">
               {/* Form */}
               <div>
-                <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Send a Message</p>
+                <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Send a Message</p>
                 <h2 className="font-poppins font-bold text-[#0A2342] text-2xl md:text-3xl mb-6">Get In Touch</h2>
                 {submitted ? (
-                  <div className="text-center py-16 bg-white rounded-2xl shadow-luxury">
+                  <div role="status" className="text-center py-16 bg-white rounded-2xl shadow-luxury">
                     <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-5">
                       <CheckCircle size={36} className="text-emerald-500" />
                     </div>
@@ -143,12 +144,12 @@ export default function ContactPage() {
                   >
                     <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
                     {submitError && (
-                      <p className="text-red-500 text-sm bg-red-50 p-3 rounded-lg" role="alert">{submitError}</p>
+                      <p className="text-red-700 text-sm bg-red-50 p-3 rounded-lg" role="alert">{submitError}</p>
                     )}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
                         <label className="block text-sm font-semibold text-[#0A2342] mb-1.5" htmlFor="contact-name">
-                          Full Name <span className="text-red-400">*</span> <span className="sr-only">(required)</span>
+                          Full Name <span className="text-red-700">*</span> <span className="sr-only">(required)</span>
                         </label>
                         <input
                           id="contact-name"
@@ -159,13 +160,13 @@ export default function ContactPage() {
                           value={form.name}
                           onChange={e => setForm({...form, name: e.target.value})}
                           aria-required="true"
-                          aria-invalid={!!errors.name}
+                          aria-invalid={!!errors.name} aria-describedby={errors.name ? 'contact-name-error' : undefined}
                         />
-                        {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+                        {errors.name && <p role="alert" id="contact-name-error" className="text-red-700 text-xs mt-1">{errors.name}</p>}
                       </div>
                       <div>
                         <label className="block text-sm font-semibold text-[#0A2342] mb-1.5" htmlFor="contact-phone">
-                          Phone <span className="text-red-400">*</span> <span className="sr-only">(required)</span>
+                          Phone <span className="text-red-700">*</span> <span className="sr-only">(required)</span>
                         </label>
                         <input
                           id="contact-phone"
@@ -177,9 +178,9 @@ export default function ContactPage() {
                           value={form.phone}
                           onChange={e => setForm({...form, phone: e.target.value})}
                           aria-required="true"
-                          aria-invalid={!!errors.phone}
+                          aria-invalid={!!errors.phone} aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
                         />
-                        {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
+                        {errors.phone && <p role="alert" id="contact-phone-error" className="text-red-700 text-xs mt-1">{errors.phone}</p>}
                       </div>
                       <div>
                         <label className="block text-sm font-semibold text-[#0A2342] mb-1.5" htmlFor="contact-email">Email</label>
@@ -191,9 +192,9 @@ export default function ContactPage() {
                           placeholder="your@email.com"
                           value={form.email}
                           onChange={e => setForm({ ...form, email: e.target.value })}
-                          aria-invalid={!!errors.email}
+                          aria-invalid={!!errors.email} aria-describedby={errors.email ? 'contact-email-error' : undefined}
                         />
-                        {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+                        {errors.email && <p role="alert" id="contact-email-error" className="text-red-700 text-xs mt-1">{errors.email}</p>}
                       </div>
                     </div>
                     <div>
@@ -227,7 +228,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-[#0A2342] mb-1.5" htmlFor="contact-message">
-                        Message <span className="text-red-400">*</span> <span className="sr-only">(required)</span>
+                        Message <span className="text-red-700">*</span> <span className="sr-only">(required)</span>
                       </label>
                       <textarea
                         id="contact-message"
@@ -239,9 +240,9 @@ export default function ContactPage() {
                         value={form.message}
                         onChange={e => setForm({ ...form, message: e.target.value })}
                         aria-required="true"
-                        aria-invalid={!!errors.message}
+                        aria-invalid={!!errors.message} aria-describedby={errors.message ? 'contact-message-error' : undefined}
                       />
-                      {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
+                      {errors.message && <p role="alert" id="contact-message-error" className="text-red-700 text-xs mt-1">{errors.message}</p>}
                     </div>
                     <button type="submit" className="btn-gold w-full justify-center" disabled={loading}>
                       {loading ? (
@@ -265,7 +266,7 @@ export default function ContactPage() {
 
               {/* Map + Info */}
               <div>
-                <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Find Us</p>
+                <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Find Us</p>
                 <h2 className="font-poppins font-bold text-[#0A2342] text-2xl md:text-3xl mb-6">Our Office</h2>
                 <div className="rounded-2xl overflow-hidden shadow-luxury h-72 mb-6">
                   <iframe
@@ -289,7 +290,7 @@ export default function ContactPage() {
                       {COMPANY.officeHours.map(({ days, hours }) => (
                         <tr key={days} className="border-b border-gray-50 last:border-0">
                           <td className="py-2 text-gray-600">{days}</td>
-                          <td className={`py-2 font-semibold text-right ${hours === 'Closed' ? 'text-red-400' : 'text-[#0A2342]'}`}>{hours}</td>
+                          <td className={`py-2 font-semibold text-right ${hours === 'Closed' ? 'text-red-700' : 'text-[#0A2342]'}`}>{hours}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -339,8 +340,8 @@ export default function ContactPage() {
                 href={COMPANY.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-green-500 text-white font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-full hover:bg-green-600 hover:scale-105 transition-all flex items-center justify-center gap-2 shadow-lg w-full sm:w-auto"
-                aria-label="Start WhatsApp chat with Apna Islamabad Homes"
+                className="bg-green-700 text-white font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-full hover:bg-green-800 hover:scale-105 transition-all flex items-center justify-center gap-2 shadow-lg w-full sm:w-auto"
+                aria-label="Start Chat on WhatsApp with Apna Islamabad Homes"
               >
                 <WhatsAppIcon size={18} />
                 Start Chat
@@ -355,8 +356,8 @@ export default function ContactPage() {
         <section className="section-pad">
           <div className="container-luxury max-w-3xl">
             <div className="text-center mb-12">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Questions?</p>
-              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl mb-3">Frequently Asked Questions</h2>
+              <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Questions?</p>
+              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl mb-3" id="faq" tabIndex={-1}>Frequently Asked Questions</h2>
               <div className="gold-divider mt-2" />
             </div>
             <Accordion items={FAQ_ITEMS} />

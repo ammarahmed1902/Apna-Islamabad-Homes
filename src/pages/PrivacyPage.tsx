@@ -1,3 +1,4 @@
+import PageMeta from '../components/PageMeta';
 import PageHero from '../components/PageHero';
 import FadeInSection from '../components/FadeInSection';
 import { COMPANY } from '../data';
@@ -5,6 +6,7 @@ import { COMPANY } from '../data';
 export default function PrivacyPage() {
   return (
     <main>
+      <PageMeta title="Privacy Policy" />
       <PageHero
         crumbs={[{ label: 'Privacy Policy' }]}
         title="Privacy Policy"

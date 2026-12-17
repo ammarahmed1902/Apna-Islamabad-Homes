@@ -22,14 +22,14 @@ export default function PropertyGallery({ images, title }: Props) {
         <img
           src={safeImages[active]}
           alt={`${title} - photo ${active + 1} of ${safeImages.length}`}
-          className="w-full h-80 md:h-[420px] object-cover"
+          className="w-full aspect-[4/3] md:h-[420px] object-contain bg-slate-100"
         />
         {safeImages.length > 1 && (
           <>
             <button
               type="button"
               onClick={() => go(-1)}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center text-[#0A2342] shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center text-[#0A2342] shadow-md hover:bg-white focus-visible:bg-white"
               aria-label="Previous image"
             >
               <ChevronLeft size={20} />
@@ -37,7 +37,7 @@ export default function PropertyGallery({ images, title }: Props) {
             <button
               type="button"
               onClick={() => go(1)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center text-[#0A2342] shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center text-[#0A2342] shadow-md hover:bg-white focus-visible:bg-white"
               aria-label="Next image"
             >
               <ChevronRight size={20} />
@@ -61,7 +61,7 @@ export default function PropertyGallery({ images, title }: Props) {
               aria-label={`View image ${i + 1}`}
               aria-current={i === active}
             >
-              <img src={src} alt="" className="w-full h-full object-cover" />
+              <img loading="lazy" src={src} alt="" className="w-full h-full object-cover" />
             </button>
           ))}
         </div>

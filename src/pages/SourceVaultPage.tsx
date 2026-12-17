@@ -97,7 +97,7 @@ export default function SourceVaultPage() {
           <div className="w-14 h-14 rounded-2xl bg-[#D4AF37] text-[#0A2342] flex items-center justify-center mb-5">
             <Lock size={24} />
           </div>
-          <p className="text-[#D4AF37] text-xs font-semibold uppercase tracking-[0.18em] mb-2">Admin Only</p>
+          <p className="text-gold-ink text-xs font-semibold uppercase tracking-[0.18em] mb-2">Admin Only</p>
           <h1 className="font-poppins text-2xl font-bold text-[#0A2342] mb-2">Secure Source Vault</h1>
           <p className="text-sm text-gray-500 mb-6">Sign in with an admin account to view internal listing source references.</p>
           <form className="space-y-4" onSubmit={handleLogin}>
@@ -124,7 +124,7 @@ export default function SourceVaultPage() {
                 required
               />
             </div>
-            {error && <p className="text-sm text-red-600 bg-red-50 rounded-xl p-3">{error}</p>}
+            {error && <p role="alert" className="text-sm text-red-700 bg-red-50 rounded-xl p-3">{error}</p>}
             <button type="submit" className="btn-gold w-full justify-center" disabled={checking}>
               <ShieldCheck size={16} /> {checking ? 'Checking...' : 'Login as Admin'}
             </button>
@@ -159,7 +159,7 @@ export default function SourceVaultPage() {
                 <p className="text-gray-500 text-sm mt-1">Logged in as {session.username} with admin role. These references are not shown on public pages.</p>
               </div>
               <label className="relative block w-full md:w-80">
-                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600" />
                 <input
                   className="input-field pl-10"
                   placeholder="Search title, area or ID"

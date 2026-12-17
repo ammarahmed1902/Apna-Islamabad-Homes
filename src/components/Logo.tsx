@@ -14,7 +14,7 @@ export default function Logo({
       src={src}
       alt={alt}
       className={`block object-contain ${className}`}
-      loading="lazy"
+      decoding="async"
     />
   );
 }

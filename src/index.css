@@ -1,3 +1,45 @@
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/poppins-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/poppins-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/poppins-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/poppins-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/poppins-latin-800-normal.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,7 +51,6 @@
 
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
   }
 
   body {
@@ -18,7 +59,6 @@
     background: #ffffff;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
   }
 
   img, video, svg {
@@ -162,24 +202,6 @@
   background: linear-gradient(135deg, rgba(10,35,66,0.85) 0%, rgba(10,35,66,0.6) 50%, rgba(0,0,0,0.4) 100%);
 }
 
-.marquee-container {
-  overflow: hidden;
-}
-
-.marquee-track {
-  display: flex;
-  animation: marquee 30s linear infinite;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
 .nav-link-underline {
   position: relative;
 }
@@ -221,7 +243,6 @@
   height: 4px;
   background: #e5e7eb;
   border-radius: 2px;
-  outline: none;
 }
 
 .range-slider::-webkit-slider-thumb {
@@ -267,7 +288,7 @@
   @apply fixed z-50 w-12 h-12 sm:w-14 sm:h-14 bg-green-500 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 cursor-pointer;
   bottom: calc(max(1rem, env(safe-area-inset-bottom, 0px)) + 3.5rem);
   right: max(1rem, env(safe-area-inset-right, 0px));
-  animation: pulse-green 2s infinite;
+  animation: pulse-green 2s 2;
 }
 
 @keyframes pulse-green {
@@ -309,4 +330,42 @@ input[type="checkbox"] {
 /* Transition base */
 .transition-base {
   transition: all 0.3s ease;
+}
+
+/* Use a darker gold for small text on light surfaces. */
+.text-gold-ink { color: #795d08; }
+html { scroll-padding-top: 6rem; }
+:is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #0a2342;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #fff;
+}
+.skip-link {
+  @apply fixed top-2 left-2 z-[100] rounded-lg bg-white p-3 text-[#0A2342] -translate-y-[150%] focus:translate-y-0;
+}
+#content:focus { outline: none; }
+button:disabled { cursor: wait; opacity: .75; }
+.input-field { min-width: 0; border-color: #778397; }
+.input-field::placeholder { color: #5a6574; }
+.input-field[aria-invalid="true"] { border-color: #b91c1c; }
+:where(main, footer) a { overflow-wrap: anywhere; }
+:where(.btn-gold,.btn-navy,.btn-outline-navy,.btn-outline-gold) {
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+}
+@media (max-width: 1279px) {
+  /* Keep chat in the sticky header; avoid covering content in narrow layouts. */
+  .whatsapp-fab { display: none; }
+  .back-to-top { position: static; margin: 1rem auto; }
+}
+@media (max-width: 767px) {
+  input:not([type="checkbox"]), textarea, select { font-size: 1rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+  }
 }

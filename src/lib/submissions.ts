@@ -27,9 +27,10 @@ export async function submitForm(type: FormType, payload: Record<string, unknown
   if (client) {
     const { error } = await client.from('form_submissions').insert({ type, payload });
     if (error) throw new Error(error.message);
-    return;
+    return 'remote';
   }
   persistLocally(type, payload);
+  return 'local';
 }
 
 export function validateContactForm(data: {

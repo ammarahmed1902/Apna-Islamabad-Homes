@@ -25,6 +25,7 @@ const WHY_BUY = [
 ];
 
 const INVESTMENT_OPPORTUNITIES = PROPERTIES.filter(p => p.category === 'buy').slice(0, 3).map(p => ({
+  id: p.id,
   title: p.title,
   roi: p.badge === 'Hot Property' ? 'High' : 'Live',
   from: p.price,
@@ -38,10 +39,14 @@ const GUIDES = [
   { title: 'Investment Tips for First-Time Buyers', desc: 'Smart strategies to make the most of your first property investment.' },
 ];
 
-const AREAS = ['F-6', 'F-7', 'F-8', 'DHA Phase I', 'DHA Phase II', 'Bahria Town', 'Gulberg Greens', 'Blue Area', 'Bani Gala', 'E-7', 'G-6', 'G-7'];
-const PROP_TYPES = ['House', 'Apartment', 'Office', 'Plot'];
-const STATUSES = ['New Listing', 'Featured', 'Hot Property', 'Verified'];
-const AMENITIES = ['Swimming Pool', 'Garden', 'Servant Quarter', 'Basement', 'Solar System', 'Parking', 'Security', 'Gym', 'Elevator'];
+const inventory = PROPERTIES.filter(property => property.category === 'buy');
+const AREAS = [...new Set(inventory.flatMap(property =>
+  property.location.split(',').map(part => part.trim()).filter(part => part && part !== 'Islamabad')
+))].sort();
+const PROP_TYPES = [...new Set(inventory.map(property => property.type))];
+const STATUSES = [...new Set(inventory.flatMap(property => [property.badge, property.badge2]))]
+  .filter((badge): badge is string => Boolean(badge));
+const AMENITIES = [...new Set(inventory.flatMap(property => [...property.amenities]))].sort();
 
 export default function BuyPage() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -55,25 +60,35 @@ export default function BuyPage() {
   const [searchType, setSearchType] = useState('');
   const [searchMinPrice, setSearchMinPrice] = useState('');
   const [searchMaxPrice, setSearchMaxPrice] = useState('');
-  const [minPrice, setMinPrice] = useState(1);
+  const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(100);
   const [keyword, setKeyword] = useState('');
   const [page, setPage] = useState(1);
   const [searchParams, setSearchParams] = useSearchParams();
 
+  useEffect(() => {
+    if (showFilters) document.getElementById('close-filters')?.focus();
+  }, [showFilters]);
+
+  const closeFilters = () => {
+    setShowFilters(false);
+    requestAnimationFrame(() => document.getElementById('open-filters')?.focus());
+  };
+
   const PER_PAGE = 9;
 
   useEffect(() => {
-    const q = searchParams.get('q');
-    if (q) {
-      setKeyword(q);
-      setSearchLocation(q);
-    }
+    const q = searchParams.get('q') ?? '';
+    setKeyword(q);
+    setSearchLocation(q);
+    setPage(1);
   }, [searchParams]);
 
+  const invalidRange = Boolean(searchMinPrice && searchMaxPrice && Number(searchMinPrice) > Number(searchMaxPrice));
   const applySearch = () => {
+    if (invalidRange) return;
+    setKeyword(searchLocation.trim());
     if (searchLocation.trim()) {
-      setKeyword(searchLocation.trim());
       setSearchParams({ q: searchLocation.trim() });
     } else {
       setSearchParams({});
@@ -121,7 +136,7 @@ export default function BuyPage() {
         <div className="container-luxury">
           {/* Search Bar */}
           <div className="glass-panel p-6 mb-8 -mt-8 relative z-10 shadow-luxury-lg">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <form onSubmit={event => { event.preventDefault(); applySearch(); }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               <input
                 className="input-field"
                 placeholder="Location"
@@ -133,7 +148,7 @@ export default function BuyPage() {
                 className="input-field"
                 aria-label="Property type"
                 value={searchType}
-                onChange={e => setSearchType(e.target.value)}
+                onChange={e => { setSearchType(e.target.value); if (!e.target.value) setSelectedTypes([]); }}
               >
                 <option value="">Property Type</option>
                 {PROP_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
@@ -141,37 +156,40 @@ export default function BuyPage() {
               <input
                 className="input-field"
                 placeholder="Min Price (Crore)"
-                type="number"
+                type="number" min="0" step="any"
                 aria-label="Minimum price"
                 value={searchMinPrice}
-                onChange={e => setSearchMinPrice(e.target.value)}
+                onChange={e => { setSearchMinPrice(e.target.value); if (!e.target.value) setMinPrice(0); }}
               />
               <input
                 className="input-field"
                 placeholder="Max Price (Crore)"
-                type="number"
+                type="number" min="0" step="any"
                 aria-label="Maximum price"
                 value={searchMaxPrice}
-                onChange={e => setSearchMaxPrice(e.target.value)}
+                onChange={e => { setSearchMaxPrice(e.target.value); if (!e.target.value) setMaxPrice(100); }}
               />
-              <button type="button" className="btn-gold justify-center" onClick={applySearch}>
+              <button type="submit" className="btn-gold justify-center">
                 <Search size={16} />
                 Search Buying Property
               </button>
-            </div>
+              {invalidRange && (
+                <p className="col-span-full text-red-700" role="alert">Maximum price must be at least the minimum price.</p>
+              )}
+            </form>
           </div>
 
           {/* Filters + Results */}
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Sidebar Filters */}
-            <aside className={`${showFilters ? 'block' : 'hidden lg:block'} lg:w-72 flex-shrink-0`}>
-              <div className="bg-white rounded-2xl shadow-luxury p-6 sticky top-24">
+            <aside id="filters" className={`${showFilters ? 'block' : 'hidden lg:block'} lg:w-72 flex-shrink-0`}>
+              <div className="bg-white rounded-2xl shadow-luxury p-5">
                 <div className="flex items-center justify-between mb-5">
-                  <h3 className="font-poppins font-bold text-[#0A2342]">Advanced Filters</h3>
+                  <h2 className="font-poppins font-bold text-[#0A2342]">Advanced Filters</h2>
                   <button
-                    className="text-gray-400 hover:text-red-500 transition-colors lg:hidden"
-                    onClick={() => setShowFilters(false)}
-                    aria-label="Close filters"
+                    className="p-2 text-gray-600 hover:text-red-700 transition-colors lg:hidden"
+                    onClick={closeFilters}
+                    id="close-filters" aria-label="Close filters"
                   >
                     <X size={18} />
                   </button>
@@ -179,12 +197,12 @@ export default function BuyPage() {
 
                 {/* Keyword */}
                 <div className="mb-5">
-                  <label className="text-sm font-semibold text-[#0A2342] block mb-2">Keywords</label>
+                  <label className="text-sm font-semibold text-[#0A2342] block mb-2" htmlFor="keywords">Keywords</label>
                   <input
                     className="input-field text-sm"
-                    placeholder="e.g. villa, garden..."
+                    id="keywords" placeholder="Title or location"
                     value={keyword}
-                    onChange={e => { setKeyword(e.target.value); setPage(1); }}
+                    onChange={e => { setKeyword(e.target.value); setSearchLocation(e.target.value); setPage(1); }}
                   />
                 </div>
 
@@ -195,7 +213,7 @@ export default function BuyPage() {
                     {AREAS.map(a => (
                       <button
                         key={a}
-                        className={`text-xs px-3 py-1 rounded-full border transition-all ${selectedAreas.includes(a) ? 'bg-[#D4AF37] text-[#0A2342] border-[#D4AF37]' : 'border-gray-200 text-gray-600 hover:border-[#D4AF37]'}`}
+                        className={`text-xs px-3 py-2 rounded-full border transition-all ${selectedAreas.includes(a) ? 'bg-[#D4AF37] text-[#0A2342] border-[#D4AF37]' : 'border-gray-200 text-gray-600 hover:border-[#D4AF37]'}`}
                         onClick={() => toggle(selectedAreas, setSelectedAreas, a)}
                         aria-pressed={selectedAreas.includes(a)}
                       >
@@ -210,11 +228,14 @@ export default function BuyPage() {
                   <label className="text-sm font-semibold text-[#0A2342] block mb-2">Property Type</label>
                   <div className="space-y-2">
                     {PROP_TYPES.map(t => (
-                      <label key={t} className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer hover:text-[#0A2342]">
+                      <label key={t} className="flex min-h-8 items-center gap-2 text-sm text-gray-600 cursor-pointer hover:text-[#0A2342]">
                         <input
                           type="checkbox"
                           checked={selectedTypes.includes(t)}
-                          onChange={() => toggle(selectedTypes, setSelectedTypes, t)}
+                          onChange={() => {
+                            setSearchType('');
+                            toggle(selectedTypes, setSelectedTypes, t);
+                          }}
                           className="rounded"
                         />
                         {t}
@@ -230,14 +251,22 @@ export default function BuyPage() {
                   </label>
                   <div className="space-y-2">
                     <input
-                      type="range" min={1} max={100} value={minPrice}
-                      onChange={e => setMinPrice(Math.min(Number(e.target.value), maxPrice))}
+                      type="range" min={0} step={0.01} max={100} value={minPrice}
+                      onChange={e => {
+                        const value = Math.min(Number(e.target.value), maxPrice);
+                        setMinPrice(value);
+                        setSearchMinPrice(String(value));
+                      }}
                       className="range-slider w-full"
                       aria-label="Minimum price in crore"
                     />
                     <input
-                      type="range" min={1} max={100} value={maxPrice}
-                      onChange={e => setMaxPrice(Math.max(Number(e.target.value), minPrice))}
+                      type="range" min={0} step={0.01} max={100} value={maxPrice}
+                      onChange={e => {
+                        const value = Math.max(Number(e.target.value), minPrice);
+                        setMaxPrice(value);
+                        setSearchMaxPrice(String(value));
+                      }}
                       className="range-slider w-full"
                       aria-label="Maximum price in crore"
                     />
@@ -251,7 +280,7 @@ export default function BuyPage() {
                     {STATUSES.map(s => (
                       <button
                         key={s}
-                        className={`text-xs px-3 py-1 rounded-full border transition-all ${selectedStatuses.includes(s) ? 'bg-[#D4AF37] text-[#0A2342] border-[#D4AF37]' : 'border-gray-200 text-gray-600 hover:border-[#D4AF37]'}`}
+                        className={`text-xs px-3 py-2 rounded-full border transition-all ${selectedStatuses.includes(s) ? 'bg-[#D4AF37] text-[#0A2342] border-[#D4AF37]' : 'border-gray-200 text-gray-600 hover:border-[#D4AF37]'}`}
                         onClick={() => toggle(selectedStatuses, setSelectedStatuses, s)}
                         aria-pressed={selectedStatuses.includes(s)}
                       >
@@ -266,7 +295,7 @@ export default function BuyPage() {
                   <label className="text-sm font-semibold text-[#0A2342] block mb-2">Amenities</label>
                   <div className="space-y-2">
                     {AMENITIES.map(a => (
-                      <label key={a} className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer hover:text-[#0A2342]">
+                      <label key={a} className="flex min-h-8 items-center gap-2 text-sm text-gray-600 cursor-pointer hover:text-[#0A2342]">
                         <input
                           type="checkbox"
                           checked={selectedAmenities.includes(a)}
@@ -282,7 +311,7 @@ export default function BuyPage() {
                   <button
                     type="button"
                     className="btn-gold flex-1 justify-center text-sm py-2.5 lg:hidden"
-                    onClick={() => setShowFilters(false)}
+                    onClick={closeFilters}
                   >
                     Apply Filters
                   </button>
@@ -295,7 +324,7 @@ export default function BuyPage() {
                       setSelectedStatuses([]);
                       setSelectedAmenities([]);
                       setKeyword('');
-                      setMinPrice(1);
+                      setMinPrice(0);
                       setMaxPrice(100);
                       setSearchLocation('');
                       setSearchType('');
@@ -312,12 +341,14 @@ export default function BuyPage() {
             </aside>
 
             {/* Results */}
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
+              <h2 className="sr-only">Property results</h2>
               {/* Results header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                 <div className="flex items-center gap-3">
                   <button
                     className="lg:hidden btn-outline-navy text-sm py-2.5 px-4 flex items-center gap-2"
+                    id="open-filters" aria-controls="filters" aria-expanded={showFilters}
                     onClick={() => setShowFilters(true)}
                   >
                     <Filter size={15} />
@@ -327,13 +358,13 @@ export default function BuyPage() {
                     Showing <span className="font-semibold text-[#0A2342]">{filtered.length}</span>{' '}
                     {filtered.length === 1 ? 'property' : 'properties'}
                     {verifiedCount > 0 && (
-                      <span className="text-gray-400"> ({verifiedCount} verified)</span>
+                      <span className="text-gray-600"> ({verifiedCount} verified)</span>
                     )}
                   </p>
                 </div>
                 <div className="flex items-center gap-3 flex-wrap sm:flex-nowrap">
                   <select
-                    className="input-field text-sm py-2 pr-8 flex-1 min-w-[140px] sm:flex-none sm:min-w-0"
+                    className="input-field text-sm py-2 pr-8 flex-1 min-w-[140px] sm:w-auto sm:flex-none sm:min-w-0"
                     value={sortBy}
                     onChange={e => setSortBy(e.target.value)}
                     aria-label="Sort by"
@@ -382,7 +413,7 @@ export default function BuyPage() {
               )}
 
               {pageProps.length === 0 && (
-                <div className="text-center py-20 text-gray-400">
+                <div className="text-center py-20 text-gray-600">
                   <Search size={48} className="mx-auto mb-4 opacity-30" />
                   <p className="text-lg font-medium">No buying properties found</p>
                   <p className="text-sm">Try adjusting your filters</p>
@@ -398,7 +429,7 @@ export default function BuyPage() {
         <section className="section-pad bg-[#F8F9FB]">
           <div className="container-luxury">
             <div className="text-center mb-12">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">ROI Focused</p>
+              <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">ROI Focused</p>
               <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Latest Property Opportunities</h2>
               <div className="gold-divider mt-2" />
             </div>
@@ -417,8 +448,8 @@ export default function BuyPage() {
                       <h3 className="font-poppins font-bold text-[#0A2342] mb-1">{inv.title}</h3>
                       <p className="text-gray-500 text-sm mb-3">{inv.desc}</p>
                       <div className="flex items-center justify-between">
-                        <span className="text-[#D4AF37] font-bold">From {inv.from}</span>
-                        <Link to="/buy" className="text-sm font-semibold text-[#0A2342] hover:text-[#D4AF37] flex items-center gap-1 transition-colors">
+                        <span className="text-gold-ink font-bold">From {inv.from}</span>
+                        <Link to={`/property/${inv.id}`} className="text-sm font-semibold text-[#0A2342] hover:text-[#795d08] flex items-center gap-1 transition-colors">
                           Explore <ArrowRight size={13} />
                         </Link>
                       </div>
@@ -436,7 +467,7 @@ export default function BuyPage() {
         <section className="section-pad">
           <div className="container-luxury">
             <div className="text-center mb-12">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Our Promise</p>
+              <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Our Promise</p>
               <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Why Buy With Us?</h2>
               <div className="gold-divider mt-2" />
             </div>
@@ -464,7 +495,7 @@ export default function BuyPage() {
         <section className="section-pad">
           <div className="container-luxury">
             <div className="text-center mb-12">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Resources</p>
+              <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Resources</p>
               <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Buying Guide</h2>
               <div className="gold-divider mt-2" />
             </div>
@@ -477,8 +508,8 @@ export default function BuyPage() {
                     </div>
                     <h3 className="font-poppins font-semibold text-[#0A2342] mb-2 text-sm">{g.title}</h3>
                     <p className="text-gray-500 text-sm mb-4">{g.desc}</p>
-                    <Link to="/blog" className="text-sm font-semibold text-[#D4AF37] hover:text-[#0A2342] transition-colors flex items-center justify-center gap-1">
-                      Read Guide <ArrowRight size={13} />
+                    <Link to="/blog" className="text-sm font-semibold text-gold-ink hover:text-[#0A2342] transition-colors flex items-center justify-center gap-1">
+                      Browse Articles <ArrowRight size={13} />
                     </Link>
                   </div>
                 </FadeInSection>

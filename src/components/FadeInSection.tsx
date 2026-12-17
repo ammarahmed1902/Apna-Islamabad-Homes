@@ -7,28 +7,33 @@ interface Props {
 }
 
 export default function FadeInSection({ children, className = '', delay = 0 }: Props) {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (visible) return;
+    let timer: ReturnType<typeof setTimeout>;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setTimeout(() => setVisible(true), delay);
+          timer = setTimeout(() => setVisible(true), delay);
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0, rootMargin: '100px' }
     );
     if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [delay]);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [delay, visible]);
 
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+      className={`focus-within:opacity-100 focus-within:transition-none transition-opacity duration-500 ${
+        visible ? 'opacity-100' : 'opacity-0'
       } ${className}`}
     >
       {children}

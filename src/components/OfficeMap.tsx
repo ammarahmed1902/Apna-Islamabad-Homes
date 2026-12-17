@@ -12,7 +12,7 @@ export default function OfficeMap({ className = '' }: Props) {
     <section className={`section-pad bg-[#F8F9FB] ${className}`}>
       <div className="container-luxury">
         <div className="text-center mb-12">
-          <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Find Us</p>
+          <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Find Us</p>
           <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-4">Visit Our Office</h2>
           <div className="gold-divider" />
         </div>
@@ -48,7 +48,7 @@ export default function OfficeMap({ className = '' }: Props) {
                   </div>
                   <div>
                     <div className="font-semibold text-[#0A2342] text-sm mb-0.5">Phone</div>
-                    <a href={`tel:${COMPANY.phone}`} className="text-gray-600 text-sm hover:text-[#D4AF37] transition-colors">{COMPANY.phone}</a>
+                    <a href={`tel:${COMPANY.phone}`} className="text-gray-600 text-sm hover:text-[#795d08] transition-colors">{COMPANY.phone}</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm">
@@ -57,7 +57,7 @@ export default function OfficeMap({ className = '' }: Props) {
                   </div>
                   <div>
                     <div className="font-semibold text-[#0A2342] text-sm mb-0.5">Email</div>
-                    <a href={`mailto:${COMPANY.email}`} className="text-gray-600 text-sm hover:text-[#D4AF37] transition-colors">{COMPANY.email}</a>
+                    <a href={`mailto:${COMPANY.email}`} className="text-gray-600 text-sm hover:text-[#795d08] transition-colors">{COMPANY.email}</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm">
@@ -67,7 +67,7 @@ export default function OfficeMap({ className = '' }: Props) {
                   <div>
                     <div className="font-semibold text-[#0A2342] text-sm mb-0.5">Business Hours</div>
                     <div className="text-gray-600 text-sm">{COMPANY.hours}</div>
-                    <div className="text-gray-400 text-xs">Sunday: Closed</div>
+                    <div className="text-gray-600 text-xs">Sunday: Closed</div>
                   </div>
                 </div>
               </div>

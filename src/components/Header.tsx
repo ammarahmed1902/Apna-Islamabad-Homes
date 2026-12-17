@@ -34,11 +34,12 @@ export default function Header() {
 
   useEffect(() => {
     if (!mobileOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+    const desktop = window.matchMedia('(min-width: 1280px)');
+    const close = () => setMobileOpen(false);
+    desktop.addEventListener('change', close);
+    return () => {
+      desktop.removeEventListener('change', close);
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
   }, [mobileOpen]);
 
   useEffect(() => {
@@ -58,7 +59,7 @@ export default function Header() {
   return (
     <>
       {/* Top Info Bar */}
-      <div className="bg-[#0A2342] text-white text-sm py-2 hidden md:block">
+      <div className="bg-[#0A2342] text-white text-sm py-2 hidden xl:block">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5">
@@ -94,8 +95,8 @@ export default function Header() {
 
       {/* Main Nav */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 bg-[#FFFFFF] ${
-          scrolled ? 'shadow-luxury py-3' : 'shadow-sm py-4'
+        className={`sticky top-0 z-50 transition-shadow duration-300 bg-white ${
+          scrolled ? 'shadow-luxury py-4' : 'shadow-sm py-4'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -109,11 +110,12 @@ export default function Header() {
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
+                  aria-current={isActive(link.path) ? 'page' : undefined}
                   to={link.path}
                   className={`nav-link-underline px-3 py-2 text-sm font-medium transition-colors ${
                     isActive(link.path)
-                      ? 'text-[#D4AF37] active'
-                      : 'text-[#0A2342] hover:text-[#D4AF37]'
+                      ? 'text-[#795d08] active'
+                      : 'text-[#0A2342] hover:text-[#795d08]'
                   }`}
                 >
                   {link.label}
@@ -123,10 +125,14 @@ export default function Header() {
 
             {/* CTA + Mobile Menu */}
             <div className="flex items-center gap-3">
+              <a href={COMPANY.whatsapp} aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer"
+                className="xl:hidden bg-green-700 text-white p-2.5 rounded-full">
+                <WhatsAppIcon size={22} />
+              </a>
               <button
                 className="xl:hidden p-2 rounded-xl text-[#0A2342] hover:bg-gray-100 transition-colors"
-                onClick={() => setMobileOpen(true)}
-                aria-label="Open menu"
+                id="menu-trigger" onClick={() => setMobileOpen(true)}
+                aria-label="Open menu" aria-expanded={mobileOpen} aria-haspopup="dialog"
               >
                 <Menu size={24} />
               </button>
@@ -137,14 +143,19 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-[100] bg-[#0A2342] flex flex-col overflow-y-auto" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+        <dialog
+          ref={node => { if (node && !node.open) node.showModal(); }}
+          onClose={() => setMobileOpen(false)}
+          className="m-0 w-full h-full max-h-none max-w-none bg-[#0A2342] text-white flex flex-col overflow-y-auto"
+          aria-label="Mobile navigation"
+        >
           <div className="flex items-center justify-between p-6">
             <Link to="/" className="inline-flex items-center shrink-0">
               <Logo src="/logo-header.png" className="h-12 w-auto max-w-[200px]" />
             </Link>
             <button
               className="p-2 rounded-xl text-white hover:bg-white/10 transition-colors"
-              onClick={() => setMobileOpen(false)}
+              onClick={event => event.currentTarget.closest('dialog')?.close()}
               aria-label="Close menu"
             >
               <X size={24} />
@@ -155,6 +166,7 @@ export default function Header() {
             {navLinks.map((link) => (
               <Link
                 key={link.path}
+                aria-current={isActive(link.path) ? 'page' : undefined}
                 to={link.path}
                 className={`py-4 px-4 rounded-xl text-lg font-medium transition-colors border-b border-white/10 ${
                   isActive(link.path)
@@ -195,7 +207,7 @@ export default function Header() {
               </a>
             </div>
           </nav>
-        </div>
+        </dialog>
       )}
     </>
   );

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Router, Routes, Route, useLocation } from './router';
+import PageMeta from './components/PageMeta';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -32,7 +33,7 @@ function BackToTop() {
   return (
     <button
       className="back-to-top"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => window.scrollTo({ top: 0 })}
       aria-label="Back to top"
     >
       <ChevronUp size={22} />
@@ -64,12 +65,28 @@ function AdminRouteLoader() {
 
 function AppLayout() {
   const location = useLocation();
+  useEffect(() => {
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView();
+        return;
+      }
+    }
+    if (document.activeElement !== document.body) {
+      document.getElementById('content')?.focus({ preventScroll: true });
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname, location.hash]);
+
   const isAdminArea = location.pathname === ADMIN_ROUTE;
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-hidden">
+    <div className="min-h-screen flex flex-col">
+      <a href="#content" className="skip-link">Skip to content</a>
       {!isAdminArea && <Header />}
-      <div className="flex-1">
+      <div id="content" tabIndex={-1} className="flex-1 min-w-0">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/buy" element={<BuyPage />} />
@@ -86,20 +103,25 @@ function AppLayout() {
         </Routes>
       </div>
       {!isAdminArea && <Footer />}
-      {!isAdminArea && <WhatsAppFAB />}
-      {!isAdminArea && <BackToTop />}
+      {!isAdminArea && (
+        <nav aria-label="Quick actions">
+          <WhatsAppFAB />
+          <BackToTop />
+        </nav>
+      )}
     </div>
   );
 }
 
 function NotFound() {
   return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
-      <div className="font-poppins font-bold text-[#D4AF37] text-6xl sm:text-8xl mb-4">404</div>
+    <main className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
+      <PageMeta title="Page Not Found" />
+      <div className="font-poppins font-bold text-gold-ink text-6xl sm:text-8xl mb-4">404</div>
       <h1 className="font-poppins font-bold text-[#0A2342] text-2xl sm:text-3xl mb-3">Page Not Found</h1>
       <p className="text-gray-500 mb-8">The page you're looking for doesn't exist or has been moved.</p>
       <a href="/" className="btn-gold">Return Home</a>
-    </div>
+    </main>
   );
 }
 

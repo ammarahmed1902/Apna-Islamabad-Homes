@@ -1,3 +1,4 @@
+import PageMeta from '../components/PageMeta';
 import PageHero from '../components/PageHero';
 import FadeInSection from '../components/FadeInSection';
 import { COMPANY } from '../data';
@@ -5,6 +6,7 @@ import { COMPANY } from '../data';
 export default function TermsPage() {
   return (
     <main>
+      <PageMeta title="Terms & Conditions" />
       <PageHero
         crumbs={[{ label: 'Terms & Conditions' }]}
         title="Terms & Conditions"

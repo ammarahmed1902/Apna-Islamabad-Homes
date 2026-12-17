@@ -23,26 +23,22 @@ const GUIDES = [
 
 export default function CommercialPage() {
   const allCommercialListings = getAllCommercialListings();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [propType, setPropType] = useState('');
   const [location, setLocation] = useState('');
   const [minArea, setMinArea] = useState('');
-  const [keyword, setKeyword] = useState('');
   const [sortBy, setSortBy] = useState('Newest');
   const heroImage = allCommercialListings[0]?.image ?? PROPERTIES[0]?.image;
 
   useEffect(() => {
-    const q = searchParams.get('q');
-    if (q) {
-      setKeyword(q);
-      setLocation(q);
-    }
+    const q = searchParams.get('q') ?? '';
+    setLocation(q);
   }, [searchParams]);
 
-  const applySearch = () => setKeyword(location.trim());
+  const applySearch = () => setSearchParams(location.trim() ? { q: location.trim() } : {});
 
   const filtered = allCommercialListings.filter(p => {
-    const kw = (keyword || location).toLowerCase();
+    const kw = location.trim().toLowerCase();
     const kwMatch = !kw || p.title.toLowerCase().includes(kw) || p.location.toLowerCase().includes(kw);
     const typeMatch = !propType || p.type === propType;
     const areaMatch = !minArea || (p.areaNum ?? 0) >= Number(minArea);
@@ -72,7 +68,7 @@ export default function CommercialPage() {
       <section className="py-8 bg-white shadow-sm">
         <div className="container-luxury">
           <div className="glass-panel p-6 shadow-luxury-lg">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
+            <form onSubmit={event => { event.preventDefault(); applySearch(); }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
               <select className="input-field" aria-label="Property type" value={propType} onChange={e => setPropType(e.target.value)}>
                 <option value="">Property Type</option>
                 <option value="Commercial Apartment">Commercial Apartment</option>
@@ -80,14 +76,14 @@ export default function CommercialPage() {
                 <option value="Commercial">Commercial</option>
               </select>
               <input className="input-field" placeholder="Location" aria-label="Location" value={location} onChange={e => setLocation(e.target.value)} />
-              <input className="input-field" placeholder="Min Area (sq m)" type="number" aria-label="Minimum area" value={minArea} onChange={e => setMinArea(e.target.value)} />
+              <input className="input-field" placeholder="Min Area (sq m)" type="number" min="0" step="any" aria-label="Minimum area" value={minArea} onChange={e => setMinArea(e.target.value)} />
               <select className="input-field sm:col-span-2 lg:col-span-1" aria-label="Sort by" value={sortBy} onChange={e => setSortBy(e.target.value)}>
                 {['Newest', 'Price Low-High', 'Price High-Low', 'Largest Area', 'Most Popular'].map(o => <option key={o}>{o}</option>)}
               </select>
-              <button type="button" className="btn-gold justify-center" onClick={applySearch}>
+              <button type="submit" className="btn-gold justify-center">
                 <Search size={16} /> Search Commercial
               </button>
-            </div>
+            </form>
           </div>
         </div>
       </section>
@@ -96,8 +92,8 @@ export default function CommercialPage() {
         <section className="section-pad">
           <div className="container-luxury">
             <div className="text-center mb-12">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Latest Listings</p>
-              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Commercial Properties</h2>
+              <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Latest Listings</p>
+              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3" id="listings" tabIndex={-1}>Commercial Properties</h2>
               <p className="text-gray-500 text-sm mt-2" aria-live="polite">Showing {sorted.length} {sorted.length === 1 ? 'listing' : 'listings'}</p>
               <div className="gold-divider mt-2" />
             </div>
@@ -105,7 +101,7 @@ export default function CommercialPage() {
               {sorted.length > 0 ? sorted.map((p, i) => (
                 <FadeInSection key={p.id} delay={i * 100}><PropertyCard property={p} /></FadeInSection>
               )) : (
-                <div className="col-span-full text-center py-16 text-gray-400"><Search size={40} className="mx-auto mb-3 opacity-30" /><p>No commercial properties match your search.</p></div>
+                <div className="col-span-full text-center py-16 text-gray-600"><Search size={40} className="mx-auto mb-3 opacity-30" /><p>No commercial properties match your search.</p></div>
               )}
             </div>
           </div>
@@ -117,7 +113,7 @@ export default function CommercialPage() {
           <section className={`section-pad ${ri % 2 === 0 ? 'bg-[#F8F9FB]' : 'bg-white'}`}>
             <div className="container-luxury">
               <div className="mb-8">
-                <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">{group.type}</p>
+                <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">{group.type}</p>
                 <h2 className="font-poppins font-bold text-[#0A2342] text-2xl md:text-3xl">{group.type} Listings</h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -149,7 +145,7 @@ export default function CommercialPage() {
         <section className="section-pad">
           <div className="container-luxury">
             <div className="text-center mb-12">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Review Checklist</p>
+              <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Review Checklist</p>
               <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Commercial Listing Guide</h2>
               <div className="gold-divider mt-2" />
             </div>
@@ -168,7 +164,7 @@ export default function CommercialPage() {
         </section>
       </FadeInSection>
 
-      <CTABand title="Ready to Review Commercial Listings?" subtitle="Our team will help verify location details, image quality and investment suitability." primaryLabel="Talk to a Specialist" primaryPath="/contact" secondaryLabel="View Listings" secondaryPath="/commercial" />
+      <CTABand title="Ready to Review Commercial Listings?" subtitle="Our team will help verify location details, image quality and investment suitability." primaryLabel="Talk to a Specialist" primaryPath="/contact" secondaryLabel="View Listings" secondaryPath="/commercial#listings" />
       <OfficeMap />
     </main>
   );

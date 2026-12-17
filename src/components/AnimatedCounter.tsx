@@ -27,6 +27,10 @@ export default function AnimatedCounter({ end, suffix = '', prefix = '', duratio
 
   useEffect(() => {
     if (!started) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCount(end);
+      return;
+    }
     const steps = 60;
     const stepDuration = duration / steps;
     let step = 0;

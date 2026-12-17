@@ -16,7 +16,7 @@ interface Props {
 export default function TestimonialCard({ testimonial }: Props) {
   return (
     <div className="bg-white rounded-2xl p-6 shadow-luxury hover:shadow-luxury-lg transition-all duration-300 border border-gray-100">
-      <div className="flex items-center gap-1 mb-4">
+      <div role="img" aria-label={`${testimonial.rating} out of 5 stars`} className="flex items-center gap-1 mb-4">
         {[...Array(5)].map((_, i) => (
           <Star
             key={i}
@@ -30,7 +30,7 @@ export default function TestimonialCard({ testimonial }: Props) {
       <div className="flex items-center gap-3">
         <img
           src={testimonial.avatar}
-          alt={testimonial.name}
+          alt=""
           className="w-10 h-10 rounded-full object-cover flex-shrink-0"
           loading="lazy"
         />

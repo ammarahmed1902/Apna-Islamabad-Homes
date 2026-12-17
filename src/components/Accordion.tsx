@@ -20,7 +20,7 @@ export default function Accordion({ items, className = '' }: Props) {
       {items.map((item, i) => (
         <div key={i} className="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
           <button
-            className="w-full flex items-center justify-between p-5 text-left font-semibold text-[#0A2342] hover:text-[#D4AF37] transition-colors"
+            className="w-full flex items-center justify-between p-5 text-left font-semibold text-[#0A2342] hover:text-[#795d08] transition-colors"
             onClick={() => setOpen(open === i ? null : i)}
             aria-expanded={open === i}
             aria-controls={`accordion-panel-${i}`}
@@ -33,7 +33,7 @@ export default function Accordion({ items, className = '' }: Props) {
           </button>
           <div
             id={`accordion-panel-${i}`}
-            className={`overflow-hidden transition-all duration-300 ${open === i ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
+            hidden={open !== i}
           >
             <div className="px-5 pb-5 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
               {item.answer}

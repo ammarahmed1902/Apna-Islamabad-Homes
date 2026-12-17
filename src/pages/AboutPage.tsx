@@ -3,6 +3,7 @@ import {
   ArrowRight, Target, Eye, Heart, Award, Users,
   TrendingUp, CheckCircle
 } from 'lucide-react';
+import PageMeta from '../components/PageMeta';
 import PageHero from '../components/PageHero';
 import CTABand from '../components/CTABand';
 import OfficeMap from '../components/OfficeMap';
@@ -38,6 +39,7 @@ const PARTNERS = [
 export default function AboutPage() {
   return (
     <main>
+      <PageMeta title="About Us" />
       <PageHero
         crumbs={[{ label: 'About Us' }]}
         title="About Apna Islamabad Homes"
@@ -51,7 +53,7 @@ export default function AboutPage() {
           <div className="container-luxury">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
-                <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-3">Our Story</p>
+                <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-3">Our Story</p>
                 <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-5">A Legacy Built on Trust</h2>
                 <div className="gold-divider-left mb-6" />
                 <p className="text-gray-600 leading-relaxed mb-4">
@@ -76,7 +78,7 @@ export default function AboutPage() {
                     loading="lazy"
                   />
                 </div>
-                <div className="absolute -bottom-5 -left-5 bg-[#D4AF37] text-[#0A2342] p-5 rounded-2xl shadow-gold font-poppins font-bold text-center">
+                <div className="absolute -bottom-5 left-2 sm:-left-5 bg-[#D4AF37] text-[#0A2342] p-5 rounded-2xl shadow-gold font-poppins font-bold text-center">
                   <div className="text-3xl font-bold">12+</div>
                   <div className="text-sm">Years of Excellence</div>
                 </div>
@@ -121,7 +123,7 @@ export default function AboutPage() {
         <section className="section-pad">
           <div className="container-luxury">
             <div className="text-center mb-12">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">What Drives Us</p>
+              <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">What Drives Us</p>
               <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Core Values</h2>
               <div className="gold-divider mt-2" />
             </div>
@@ -149,7 +151,7 @@ export default function AboutPage() {
         <section className="section-pad bg-[#F8F9FB]">
           <div className="container-luxury">
             <div className="text-center mb-12">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Our History</p>
+              <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Our History</p>
               <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Our Journey</h2>
               <div className="gold-divider mt-2" />
             </div>
@@ -162,7 +164,7 @@ export default function AboutPage() {
                     <div className={`flex flex-col md:flex-row items-start md:items-center gap-4 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
                       <div className={`md:w-1/2 ${i % 2 === 0 ? 'md:text-right md:pr-10' : 'md:text-left md:pl-10'}`}>
                         <div className="bg-white rounded-2xl shadow-sm p-5 hover:shadow-luxury transition-all">
-                          <span className="font-poppins font-bold text-[#D4AF37] text-sm">{item.year}</span>
+                          <span className="font-poppins font-bold text-gold-ink text-sm">{item.year}</span>
                           <h3 className="font-poppins font-semibold text-[#0A2342] text-base mt-1 mb-2">{item.title}</h3>
                           <p className="text-gray-500 text-sm">{item.desc}</p>
                         </div>
@@ -227,16 +229,16 @@ export default function AboutPage() {
         <section className="section-pad">
           <div className="container-luxury">
             <div className="text-center mb-10">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Trusted By</p>
+              <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Trusted By</p>
               <h2 className="font-poppins font-bold text-[#0A2342] text-3xl mb-3">Our Partners</h2>
               <div className="gold-divider mt-2" />
             </div>
-            <div className="marquee-container">
-              <div className="marquee-track gap-6 flex">
-                {[...PARTNERS, ...PARTNERS].map((p, i) => (
+            <div className="text-center">
+              <div className="flex flex-wrap justify-center gap-3">
+                {PARTNERS.map((p, i) => (
                   <div
                     key={i}
-                    className="flex-shrink-0 px-6 py-3 bg-white rounded-xl shadow-sm border border-gray-100 text-sm font-semibold text-[#0A2342] whitespace-nowrap"
+                    className="flex-shrink-0 px-6 py-3 bg-white rounded-xl shadow-sm border border-gray-100 text-sm font-semibold text-[#0A2342] max-w-full"
                   >
                     {p}
                   </div>

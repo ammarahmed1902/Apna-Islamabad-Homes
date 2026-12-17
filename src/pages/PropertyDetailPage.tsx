@@ -53,13 +53,13 @@ export default function PropertyDetailPage() {
 
       <section className="section-pad">
         <div className="container-luxury">
-          <Link to={backPath} className="inline-flex items-center gap-2 text-sm text-[#0A2342] hover:text-[#D4AF37] mb-8 transition-colors">
+          <Link to={backPath} className="inline-flex items-center gap-2 text-sm text-[#0A2342] hover:text-[#795d08] mb-8 transition-colors">
             <ArrowLeft size={16} /> {backLabel}
           </Link>
 
-          <div className="grid lg:grid-cols-3 gap-10">
-            <div className="lg:col-span-2 space-y-8">
-              <PropertyGallery images={images} title={property.title} />
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+            <div className="lg:col-span-2 min-w-0 space-y-8 [overflow-wrap:anywhere]">
+              <PropertyGallery key={property.id} images={images} title={property.title} />
 
               <div>
                 <div className="flex flex-wrap gap-2 mb-4">
@@ -68,7 +68,7 @@ export default function PropertyDetailPage() {
                   ))}
                   <span className="badge text-xs bg-[#0A2342] text-white">{property.type}</span>
                 </div>
-                <p className="text-2xl sm:text-3xl font-poppins font-bold text-[#D4AF37] mb-4">{property.price}</p>
+                <p className="text-2xl sm:text-3xl font-poppins font-bold text-gold-ink mb-4">{property.price}</p>
                 <p className="text-gray-600 leading-relaxed">{property.description}</p>
               </div>
 
@@ -141,7 +141,7 @@ export default function PropertyDetailPage() {
               )}
             </div>
 
-            <div className="space-y-6">
+            <div className="min-w-0 space-y-6">
               <div className="bg-white rounded-2xl shadow-luxury p-6 sticky top-24 space-y-6">
                 <div>
                   <h2 className="font-poppins font-bold text-[#0A2342] text-lg mb-4">Interested in this property?</h2>
@@ -160,7 +160,7 @@ export default function PropertyDetailPage() {
                 </div>
 
                 <div className="border-t border-gray-100 pt-6">
-                  <PropertyEnquiryForm propertyId={property.id} propertyTitle={property.title} />
+                  <PropertyEnquiryForm key={property.id} propertyId={property.id} propertyTitle={property.title} />
                 </div>
               </div>
             </div>

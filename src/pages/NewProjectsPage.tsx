@@ -5,6 +5,7 @@ import {
   Users, Building, ChevronLeft, ChevronRight,
   X
 } from 'lucide-react';
+import PageMeta from '../components/PageMeta';
 import PageHero from '../components/PageHero';
 import CTABand from '../components/CTABand';
 import OfficeMap from '../components/OfficeMap';
@@ -51,16 +52,21 @@ const FAQ_ITEMS = [
 export default function NewProjectsPage() {
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'Ongoing' | 'Upcoming' | 'Completed'>('Ongoing');
+  const [activeTab, setActiveTab] = useState('Ongoing');
+  const [filters, setFilters] = useState({ location: '', type: '', developer: '' });
 
   const GALLERY_IMAGES = NEW_PROJECTS.map(project => project.image);
 
   const filtered = NEW_PROJECTS.filter(p =>
-    activeTab === 'Completed' ? false : p.status === activeTab
+    p.status === activeTab &&
+    p.location.toLowerCase().includes(filters.location.toLowerCase()) &&
+    (!filters.type || p.type === filters.type) &&
+    (!filters.developer || p.developer === filters.developer)
   );
 
   return (
     <main>
+      <PageMeta title="New Projects" />
       <PageHero
         crumbs={[{ label: 'New Projects' }]}
         title="New Projects in Islamabad"
@@ -71,20 +77,28 @@ export default function NewProjectsPage() {
       {/* FILTER BAR */}
       <section className="py-6 bg-white border-b border-gray-100 shadow-sm">
         <div className="container-luxury">
-          <div className="flex flex-wrap items-center gap-3">
-            <input className="input-field text-sm max-w-xs" placeholder="Location" aria-label="Location" />
-            <select className="input-field text-sm w-auto" aria-label="Developer">
-              <option>Developer</option>
+          <form className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5" onSubmit={event => {
+            event.preventDefault();
+            const data = new FormData(event.currentTarget);
+            setFilters({
+              location: String(data.get('location')).trim(),
+              type: String(data.get('type')),
+              developer: String(data.get('developer')),
+            });
+            document.getElementById('project-results')?.focus();
+          }}>
+            <input className="input-field text-sm" name="location" placeholder="Location" aria-label="Location" />
+            <select className="input-field text-sm w-auto" name="developer" aria-label="Developer">
+              <option value="">Developer</option>
               <option>Apna Islamabad Homes</option>
             </select>
-            <select className="input-field text-sm w-auto" aria-label="Project type">
-              <option>Project Type</option>
+            <select className="input-field text-sm w-auto" name="type" aria-label="Project type">
+              <option value="">Project Type</option>
               <option>Residential</option>
               <option>Commercial</option>
               <option>Mixed Use</option>
             </select>
-            <select className="input-field text-sm w-auto" aria-label="Status">
-              <option>Status</option>
+            <select className="input-field text-sm w-auto" aria-label="Status" value={activeTab} onChange={event => setActiveTab(event.target.value)}>
               <option>Ongoing</option>
               <option>Upcoming</option>
               <option>Completed</option>
@@ -93,7 +107,7 @@ export default function NewProjectsPage() {
               <Search size={15} />
               Search Projects
             </button>
-          </div>
+          </form>
         </div>
       </section>
 
@@ -102,12 +116,12 @@ export default function NewProjectsPage() {
         <section className="section-pad">
           <div className="container-luxury">
             <div className="text-center mb-10">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Discover</p>
-              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-4">Featured New Projects</h2>
-              <div className="flex justify-center gap-2 mt-4">
+              <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Discover</p>
+              <h2 id="project-results" tabIndex={-1} className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-4">Featured New Projects</h2>
+              <div className="flex flex-wrap justify-center gap-2 mt-4">
                 {(['Ongoing', 'Upcoming', 'Completed'] as const).map(tab => (
                   <button
-                    key={tab}
+                    key={tab} aria-pressed={activeTab === tab}
                     className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${activeTab === tab ? 'bg-[#D4AF37] text-[#0A2342]' : 'border border-gray-200 text-gray-600 hover:border-[#D4AF37]'}`}
                     onClick={() => setActiveTab(tab)}
                   >
@@ -118,9 +132,10 @@ export default function NewProjectsPage() {
             </div>
 
             {filtered.length === 0 && (
-              <div className="text-center py-16 text-gray-400">
+              <div className="text-center py-16 text-gray-600">
                 <Building size={48} className="mx-auto mb-4 opacity-30" />
-                <p>{activeTab === 'Completed' ? 'Completed projects coming soon' : 'Projects will appear after clean original images are approved'}</p>
+                <p role="status">No {activeTab.toLowerCase()} projects match your search.</p>
+                <Link className="btn-navy mt-4" to="/contact">Ask about new projects</Link>
               </div>
             )}
 
@@ -156,7 +171,7 @@ export default function NewProjectsPage() {
                         <div className="mb-4">
                           <div className="flex justify-between text-xs text-gray-500 mb-1">
                             <span>Construction Progress</span>
-                            <span className="font-semibold text-[#D4AF37]">{project.progress}%</span>
+                            <span className="font-semibold text-gold-ink">{project.progress}%</span>
                           </div>
                           <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                             <div
@@ -170,7 +185,7 @@ export default function NewProjectsPage() {
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="text-[#D4AF37] font-bold text-sm">From {project.priceFrom}</div>
-                          <div className="text-gray-400 text-xs flex items-center gap-1">
+                          <div className="text-gray-600 text-xs flex items-center gap-1">
                             <Calendar size={10} /> Completion: {project.completion}
                           </div>
                         </div>
@@ -187,116 +202,122 @@ export default function NewProjectsPage() {
         </section>
       </FadeInSection>
 
-      {/* PROJECT GALLERY */}
-      <FadeInSection>
-        <section className="section-pad bg-[#F8F9FB]">
-          <div className="container-luxury">
-            <div className="text-center mb-12">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Visual Tour</p>
-              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Project Gallery</h2>
-              <div className="gold-divider mt-2" />
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              {GALLERY_IMAGES.map((img, i) => (
-                <div
-                  key={i}
-                  className="aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer hover:shadow-luxury-lg transition-all"
-                  onClick={() => { setGalleryIndex(i); setLightboxOpen(true); }}
-                >
-                  <img src={img} alt={`Project gallery ${i + 1}`} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+      {NEW_PROJECTS.length > 0 && (
+        <>
+          {/* PROJECT GALLERY */}
+          <FadeInSection>
+            <section className="section-pad bg-[#F8F9FB]">
+              <div className="container-luxury">
+                <div className="text-center mb-12">
+                  <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Visual Tour</p>
+                  <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Project Gallery</h2>
+                  <div className="gold-divider mt-2" />
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </FadeInSection>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                  {GALLERY_IMAGES.map((img, i) => (
+                    <button
+                      key={i}
+                      className="aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer hover:shadow-luxury-lg transition-all"
+                      onClick={() => { setGalleryIndex(i); setLightboxOpen(true); }}
+                    >
+                      <img src={img} alt={`Project gallery ${i + 1}`} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </FadeInSection>
 
-      {/* Lightbox */}
-      {lightboxOpen && (
-        <div className="fixed inset-0 z-[200] bg-black/90 flex items-center justify-center p-4" onClick={() => setLightboxOpen(false)}>
-          <button className="absolute top-4 right-4 text-white hover:text-[#D4AF37] transition-colors" aria-label="Close gallery">
-            <X size={28} />
-          </button>
-          <button
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-[#D4AF37] transition-colors"
-            onClick={e => { e.stopPropagation(); setGalleryIndex((galleryIndex - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length); }}
-            aria-label="Previous image"
-          >
-            <ChevronLeft size={36} />
-          </button>
-          <img
-            src={GALLERY_IMAGES[galleryIndex]}
-            alt={`Gallery image ${galleryIndex + 1}`}
-            className="max-w-full max-h-[80vh] rounded-2xl object-contain"
-            onClick={e => e.stopPropagation()}
-          />
-          <button
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-[#D4AF37] transition-colors"
-            onClick={e => { e.stopPropagation(); setGalleryIndex((galleryIndex + 1) % GALLERY_IMAGES.length); }}
-            aria-label="Next image"
-          >
-            <ChevronRight size={36} />
-          </button>
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-            {GALLERY_IMAGES.map((_, i) => (
+          {/* Lightbox */}
+          {lightboxOpen && (
+            <dialog ref={node => { if (node && !node.open) node.showModal(); }}
+              aria-label="Project gallery" onCancel={() => setLightboxOpen(false)}
+              className="w-full h-full max-w-none max-h-none bg-black/90 flex items-center justify-center p-4" onClick={() => setLightboxOpen(false)}>
+              <button className="absolute top-4 right-4 text-white hover:text-[#D4AF37] transition-colors" aria-label="Close gallery">
+                <X size={28} />
+              </button>
               <button
-                key={i}
-                className={`rounded-full transition-all ${i === galleryIndex ? 'w-4 h-2 bg-[#D4AF37]' : 'w-2 h-2 bg-white/50'}`}
-                onClick={e => { e.stopPropagation(); setGalleryIndex(i); }}
-                aria-label={`Go to image ${i + 1}`}
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-[#D4AF37] transition-colors"
+                onClick={e => { e.stopPropagation(); setGalleryIndex((galleryIndex - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length); }}
+                aria-label="Previous image"
+              >
+                <ChevronLeft size={36} />
+              </button>
+              <img
+                src={GALLERY_IMAGES[galleryIndex]}
+                alt={`Gallery image ${galleryIndex + 1}`}
+                className="max-w-full max-h-[80vh] rounded-2xl object-contain"
+                onClick={e => e.stopPropagation()}
               />
-            ))}
-          </div>
-        </div>
-      )}
+              <button
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-[#D4AF37] transition-colors"
+                onClick={e => { e.stopPropagation(); setGalleryIndex((galleryIndex + 1) % GALLERY_IMAGES.length); }}
+                aria-label="Next image"
+              >
+                <ChevronRight size={36} />
+              </button>
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                {GALLERY_IMAGES.map((_, i) => (
+                  <button
+                    key={i}
+                    className={`min-w-6 min-h-6 rounded-full transition-all ${i === galleryIndex ? 'w-4 h-2 bg-[#D4AF37]' : 'w-2 h-2 bg-white/50'}`}
+                    onClick={e => { e.stopPropagation(); setGalleryIndex(i); }}
+                    aria-label={`Go to image ${i + 1}`}
+                  />
+                ))}
+              </div>
+            </dialog>
+          )}
 
-      {/* PAYMENT PLANS */}
-      <FadeInSection>
-        <section className="section-pad">
-          <div className="container-luxury">
-            <div className="text-center mb-12">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Flexible Finance</p>
-              <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Payment Plans</h2>
-              <div className="gold-divider mt-2" />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {PAYMENT_PLANS.map((plan, i) => (
-                <FadeInSection key={plan.project} delay={i * 100}>
-                  <div className="bg-white rounded-2xl shadow-luxury border border-gray-100 p-6 hover:border-[#D4AF37] transition-all">
-                    <div className="font-poppins font-bold text-[#0A2342] text-base mb-4 pb-3 border-b border-gray-100">{plan.project}</div>
-                    <div className="space-y-3">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-gray-500">Starting Price</span>
-                        <span className="font-semibold text-[#D4AF37]">{plan.price}</span>
+          {/* PAYMENT PLANS */}
+          <FadeInSection>
+            <section className="section-pad">
+              <div className="container-luxury">
+                <div className="text-center mb-12">
+                  <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Flexible Finance</p>
+                  <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Payment Plans</h2>
+                  <div className="gold-divider mt-2" />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {PAYMENT_PLANS.map((plan, i) => (
+                    <FadeInSection key={plan.project} delay={i * 100}>
+                      <div className="bg-white rounded-2xl shadow-luxury border border-gray-100 p-6 hover:border-[#D4AF37] transition-all">
+                        <div className="font-poppins font-bold text-[#0A2342] text-base mb-4 pb-3 border-b border-gray-100">{plan.project}</div>
+                        <div className="space-y-3">
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-500">Starting Price</span>
+                            <span className="font-semibold text-gold-ink">{plan.price}</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-500">Down Payment</span>
+                            <span className="font-semibold text-[#0A2342]">{plan.down}</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-500">Installments</span>
+                            <span className="font-semibold text-[#0A2342]">{plan.installments}</span>
+                          </div>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-500">Possession</span>
+                            <span className="font-semibold text-[#0A2342]">{plan.possession}</span>
+                          </div>
+                        </div>
+                        <Link to="/contact" className="btn-gold w-full justify-center mt-5 text-sm py-2.5">Book a Unit</Link>
                       </div>
-                      <div className="flex justify-between text-sm">
-                        <span className="text-gray-500">Down Payment</span>
-                        <span className="font-semibold text-[#0A2342]">{plan.down}</span>
-                      </div>
-                      <div className="flex justify-between text-sm">
-                        <span className="text-gray-500">Installments</span>
-                        <span className="font-semibold text-[#0A2342]">{plan.installments}</span>
-                      </div>
-                      <div className="flex justify-between text-sm">
-                        <span className="text-gray-500">Possession</span>
-                        <span className="font-semibold text-[#0A2342]">{plan.possession}</span>
-                      </div>
-                    </div>
-                    <Link to="/contact" className="btn-gold w-full justify-center mt-5 text-sm py-2.5">Book a Unit</Link>
-                  </div>
-                </FadeInSection>
-              ))}
-            </div>
-          </div>
-        </section>
-      </FadeInSection>
+                    </FadeInSection>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </FadeInSection>
+        </>
+      )}
 
       {/* BOOKING PROCESS */}
       <FadeInSection>
         <section className="section-pad bg-[#F8F9FB]">
           <div className="container-luxury">
             <div className="text-center mb-12">
-              <p className="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-2">Easy Steps</p>
+              <p className="text-gold-ink font-semibold text-sm uppercase tracking-widest mb-2">Easy Steps</p>
               <h2 className="font-poppins font-bold text-[#0A2342] text-3xl md:text-4xl mb-3">Booking Process</h2>
               <div className="gold-divider mt-2" />
             </div>

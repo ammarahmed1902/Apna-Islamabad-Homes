@@ -25,23 +25,23 @@ export default function PageHero({ crumbs, title, subtitle, image }: Props) {
         backgroundPosition: 'center',
       }}
     >
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0A2342]/90 via-[#0A2342]/75 to-[#0A2342]/50" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0A2342]/90 via-[#0A2342]/85 to-[#0A2342]/70" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm mb-5">
-          <Link to="/" className="flex items-center gap-1 text-white/70 hover:text-[#D4AF37] transition-colors">
+          <Link to="/" className="flex items-center gap-1 text-white hover:text-[#F8DC80] transition-colors">
             <Home size={13} />
             <span>Home</span>
           </Link>
           {crumbs.map((crumb, i) => (
-            <span key={i} className="flex items-center gap-2">
+            <span key={i} className="flex items-center gap-2 min-w-0 break-words">
               <ChevronRight size={13} className="text-white/40" />
               {crumb.path ? (
-                <Link to={crumb.path} className="text-white/70 hover:text-[#D4AF37] transition-colors">
+                <Link to={crumb.path} className="text-white hover:text-[#F8DC80] transition-colors">
                   {crumb.label}
                 </Link>
               ) : (
-                <span className="text-[#D4AF37]">{crumb.label}</span>
+                <span className="text-[#F8DC80]">{crumb.label}</span>
               )}
             </span>
           ))}
