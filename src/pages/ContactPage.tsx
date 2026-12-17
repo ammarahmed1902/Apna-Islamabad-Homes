@@ -173,7 +173,7 @@ export default function ContactPage() {
                           required
                           type="tel"
                           className="input-field"
-                          placeholder="+92 336 5428526"
+                          placeholder="+92 330 2748777"
                           value={form.phone}
                           onChange={e => setForm({...form, phone: e.target.value})}
                           aria-required="true"

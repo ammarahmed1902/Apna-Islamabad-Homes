@@ -5,8 +5,8 @@
 export const COMPANY = {
   name: 'Apna Islamabad Homes',
   tagline: 'Trusted Investment Group',
-  phone: '+92 336 5428526',
-  phones: ['+92 336 5428526'],
+  phone: '+92 330 2748777',
+  phones: ['+92 330 2748777'],
   email: 'apnaislamabadhomes@gmail.com',
   address: 'World Trade Center, DHA Phase 2, Islamabad',
   hours: 'Monday to Saturday | 9 AM - 7 PM',
