@@ -15,7 +15,7 @@ export const COMPANY = {
     { days: 'Saturday', hours: '9:00 AM - 7:00 PM' },
     { days: 'Sunday', hours: 'Closed' },
   ],
-  whatsapp: 'https://w.app/apnaislamabadhomes',
+  whatsapp: 'https://wa.me/923302748777',
   facebook: 'https://www.facebook.com/apnaislamabadhomes',
   instagram: 'https://www.instagram.com/apnaislamabadhomes',
   linkedin: 'https://www.linkedin.com/company/apnaislamabadhomes',
